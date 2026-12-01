@@ -23,6 +23,7 @@
     </div>
 
     <div class="lobby" data-room-id="{{ room.id }}">
+        {% block mobile_bar %}{% endblock %}
         <section class="card lobby-card lobby-info">
             {% block lobby_left %}
                 <span class="info-title">{{ room.quiz.course.name|default:"Програмування" }}</span>

@@ -4,6 +4,19 @@
 {% block links %}
     {{ block.super }}
     <link rel="stylesheet" href="{% static 'quizzes/css/student/lobby/waiting.css' %}">
+    <link rel="stylesheet" href="{% static 'quizzes/css/student/lobby/mobile.css' %}">
+{% endblock %}
+
+{% block mobile_bar %}
+    <div class="mobile-bar">
+        <div class="mobile-status">
+            <span class="mobile-status-text">Кімната очікування</span>
+        </div>
+
+        <button class="mobile-panel-btn" type="button" aria-label="Учасники">
+            <img src="{% static 'quizzes/img/question/info.svg' %}" alt="">
+        </button>
+    </div>
 {% endblock %}
 
 {% block lobby_left %}
@@ -31,10 +44,18 @@
 {% endblock %}
 
 {% block lobby_people %}
+    <div class="mobile-panel-head">
+        <button class="mobile-panel-back" type="button" aria-label="Назад">
+            <img src="{% static 'quizzes/img/finish/arrow-left.svg' %}" alt="">
+        </button>
+        <p class="mobile-panel-title">Панель учня</p>
+    </div>
+
     {% include 'quizzes/includes/participants.html' with title="Панель учня" %}
 {% endblock %}
 
 {% block scripts %}
     {{ block.super }}
     <script src="{% static 'quizzes/js/student/lobby.js' %}"></script>
+    <script src="{% static 'quizzes/js/student/mobilePanel.js' %}"></script>
 {% endblock %}

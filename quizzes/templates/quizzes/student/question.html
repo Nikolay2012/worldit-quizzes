@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="{% static 'quizzes/css/student/question/text-answer.css' %}">
 
     <link rel="stylesheet" href="{% static 'quizzes/css/modals/answer.css' %}">
+    <link rel="stylesheet" href="{% static 'quizzes/css/student/question/mobile.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -39,9 +40,20 @@
 {% block question_footer %}
     <div class="question-footer">
         <p class="question-footer-hint">Правильну відповідь побачите після завершення запитання.</p>
+        <button class="button fill-btn primary-btn send-answers-btn {% if question.is_text %}hidden{% endif %} {% if not question.is_many %}one-answer{% endif %}" type="button" disabled>Надіслати відповідь</button>
+    </div>
+{% endblock %}
 
-        {# disabled — кнопка неактивна, поки не обрано жодного варіанту #}
-        <button class="button fill-btn primary-btn send-answers-btn {% if not question.is_many %}hidden{% endif %}" type="button" disabled>Надіслати відповідь</button>
+{% block mobile_bar %}
+    <div class="mobile-bar">
+        <div class="mobile-timer">
+            <img src="{% static 'quizzes/img/question/clock.svg' %}" alt="">
+            <span class="timer-value">00:00</span>
+        </div>
+
+        <button class="mobile-panel-btn" type="button" aria-label="Учні й результати">
+            <img src="{% static 'quizzes/img/question/info.svg' %}" alt="">
+        </button>
     </div>
 {% endblock %}
 
@@ -49,6 +61,13 @@
 
 {% block panel %}
     <div class="panel-top">
+        <div class="mobile-panel-head">
+            <button class="mobile-panel-back" type="button" aria-label="Назад до запитання">
+                <img src="{% static 'quizzes/img/finish/arrow-left.svg' %}" alt="">
+            </button>
+            <p class="mobile-panel-title">Учні й результати</p>
+        </div>
+
         <p class="panel-name">Час на відповідь</p>
 
         <div class="student-timer">
@@ -69,4 +88,5 @@
     <script src="{% static 'quizzes/js/student/question.js' %}"></script>
     <script src="{% static 'quizzes/js/student/result.js' %}"></script>
     <script src="{% static 'quizzes/js/student/textAnswer.js' %}"></script>
+    <script src="{% static 'quizzes/js/student/mobilePanel.js' %}"></script>
 {% endblock %}

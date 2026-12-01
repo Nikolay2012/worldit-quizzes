@@ -9,7 +9,8 @@
     <link rel="stylesheet" href="{% static 'quizzes/css/lobby/layout.css' %}">
     <link rel="stylesheet" href="{% static 'quizzes/css/mentor/finish/finish.css' %}">
     <link rel="stylesheet" href="{% static 'quizzes/css/mentor/finish/questions.css' %}">
-    <link rel="stylesheet" href="{% static 'quizzes/css/student/finish.css' %}">
+    <link rel="stylesheet" href="{% static 'quizzes/css/student/finish/finish.css' %}">
+    <link rel="stylesheet" href="{% static 'quizzes/css/student/finish/finish-mobile.css' %}">
 {% endblock %}
 
 {% block main %}
@@ -114,7 +115,7 @@
 
             <div class="questions-stats">
                 <div class="questions-stat students">
-                    <p class="questions-stat-label">Учасники</p>
+                    <p class="questions-stat-label">Ваше місце</p>
                     <p class="questions-stat-value questions-students-count"></p>
                 </div>
 
@@ -124,12 +125,12 @@
                 </div>
 
                 <div class="questions-stat accuracy">
-                    <p class="questions-stat-label">Точність групи</p>
+                    <p class="questions-stat-label">Ваша точність</p>
                     <p class="questions-stat-value questions-accuracy"></p>
                 </div>
 
                 <div class="questions-stat points">
-                    <p class="questions-stat-label">Загальна кількість балів</p>
+                    <p class="questions-stat-label">Ваші бали</p>
                     <p class="questions-stat-value questions-points"></p>
                 </div>
             </div>

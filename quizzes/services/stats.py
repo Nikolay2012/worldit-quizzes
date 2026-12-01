@@ -301,12 +301,23 @@ def get_student_result(room, student_id):
         "accuracy_by_question": accuracy_by_question,
     }
 
-def get_questions_list(room, hide_names = False):
+def get_questions_list(room, hide_names = False, student_id = None):
     questions = list(room.quiz.questions.prefetch_related("answers"))
     attempts = list(room.attempts.select_related("student__user"))
 
     students_count = len(attempts)
     questions_count = len(questions)
+
+    item_attempts = []
+    for attempt in attempts:
+        if student_id is None or attempt.student_id == student_id:
+            item_attempts.append(attempt)
+
+    item_attempt_ids = set()
+    for attempt in item_attempts:
+        item_attempt_ids.add(attempt.id)
+
+    item_students_count = len(item_attempts)
 
     answers_by_question = {}
     all_answers = AttemptAnswer.objects.filter(
@@ -314,6 +325,9 @@ def get_questions_list(room, hide_names = False):
     ).select_related("attempt__student__user").prefetch_related("selected_answers")
 
     for attempt_answer in all_answers:
+        if attempt_answer.attempt_id not in item_attempt_ids:
+            continue
+
         if attempt_answer.question_id not in answers_by_question:
             answers_by_question[attempt_answer.question_id] = []
 
@@ -336,13 +350,13 @@ def get_questions_list(room, hide_names = False):
             else:
                 wrong += 1
 
-        no_answer = students_count - correct - wrong
+        no_answer = item_students_count - correct - wrong
         total_correct += correct
 
-        if students_count == 0:
+        if item_students_count == 0:
             percent = 0
         else:
-            percent = round(correct / students_count * 100)
+            percent = round(correct / item_students_count * 100)
 
         options = []
         text_answers = []
@@ -352,7 +366,7 @@ def get_questions_list(room, hide_names = False):
             for attempt_answer in question_answers:
                 answers_by_attempt[attempt_answer.attempt_id] = attempt_answer
 
-            for attempt in attempts:
+            for attempt in item_attempts:
                 attempt_answer = answers_by_attempt.get(attempt.id)
 
                 if attempt_answer is None:
@@ -408,7 +422,7 @@ def get_questions_list(room, hide_names = False):
     for attempt in attempts:
         points_sum += attempt.points
 
-    total_answers = students_count * questions_count
+    total_answers = item_students_count * questions_count
 
     if total_answers == 0:
         total_percent = 0
@@ -417,9 +431,42 @@ def get_questions_list(room, hide_names = False):
 
     return {
         "students_count": students_count,
+        "answers_total": item_students_count,
         "questions_count": questions_count,
         "total_percent": total_percent,
         "points_sum": points_sum,
         "points_max": max_points * students_count,
         "questions": items,
+    }
+
+def get_student_summary(room, student_id):
+    attempt = room.attempts.filter(student_id = student_id).first()
+
+    if attempt is None:
+        return None
+
+    place = 1
+    for other_attempt in room.attempts.all():
+        if other_attempt.points > attempt.points:
+            place += 1
+
+    questions = list(room.quiz.questions.all())
+    questions_count = len(questions)
+
+    max_points = 0
+    for question in questions:
+        max_points += question.max_points
+
+    correct = attempt.answers.filter(is_correct = True).count()
+
+    if questions_count == 0:
+        accuracy = 0
+    else:
+        accuracy = round(correct / questions_count * 100)
+
+    return {
+        "place": place,
+        "accuracy": accuracy,
+        "points": attempt.points,
+        "points_max": max_points,
     }

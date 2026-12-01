@@ -32,9 +32,19 @@ function showQuestionType(isText, isMany) {
         questionHint.textContent = textAnswerBox.dataset.textHint
     } else if (isMany) {
         questionHint.textContent = textAnswerBox.dataset.manyHint
+    } else if (isPhone()) {
+        questionHint.textContent = textAnswerBox.dataset.choiceHintMobile
     } else {
         questionHint.textContent = textAnswerBox.dataset.choiceHint
     }
+}
+
+
+const isTextOnLoad = choiceAnswersBlock.classList.contains("hidden")
+const isManyOnLoad = choiceAnswersBlock.classList.contains("many")
+
+if (!isTextOnLoad && !isManyOnLoad && isPhone()) {
+    questionHint.textContent = textAnswerBox.dataset.choiceHintMobile
 }
 
 

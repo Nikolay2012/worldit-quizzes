@@ -18,10 +18,38 @@
     align-items: center;
 }
 
-.result-box .result-name{
+.result-box .result-counters{
     display: flex;
+    gap: 0.56vw;
+}
+
+.result-box .result-counter{
+    flex: 1;
+    min-width: 0;
+    padding: 1.09vh 0.7vw;
+    border-radius: 8px;
+    background-color: var(--quiz-my-block);
+    display: flex;
+    flex-direction: column;
+    gap: 0.87vh;
+}
+
+.result-box .result-counter-top{
+    display: flex;
+    justify-content: space-between;
     align-items: center;
     gap: 0.56vw;
+}
+
+.result-box .result-counter .result-label{
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.result-box .result-counter .result-value{
+    font-size: 20px;
+    line-height: 24px;
 }
 
 .result-box .result-icon{

@@ -17,6 +17,10 @@ const QUESTION_GRAY = "#D1D1DB"
 const QUESTION_EMPTY = "#F5F5F8"
 
 const QUESTION_SKIPPED = "Пропустив"
+const QUESTION_SKIPPED_STUDENT = "Відповідь не надана"
+
+const QUESTION_SUB = "Середня точність групи"
+const QUESTION_SUB_STUDENT = "Ваш результат"
 
 let questionsCharts = []
 
@@ -118,7 +122,7 @@ function buildLeft(item) {
 }
 
 
-function buildOptions(item, studentsCount) {
+function buildOptions(item, answersTotal) {
     const options = createElement("div", "questions-options")
 
     item.options.forEach((option) => {
@@ -137,8 +141,8 @@ function buildOptions(item, studentsCount) {
         const fill = createElement("div", `questions-option-fill ${fillType}`)
 
         let percent = 0
-        if (studentsCount > 0) {
-            percent = option.count / studentsCount * 100
+        if (answersTotal > 0) {
+            percent = option.count / answersTotal * 100
         }
         fill.style.width = `${percent}%`
 
@@ -155,7 +159,7 @@ function buildOptions(item, studentsCount) {
 }
 
 
-function buildTextAnswers(item) {
+function buildTextAnswers(item, isStudent) {
     const list = createElement("div", "questions-text-answers")
 
     if (item.text_answers.length === 0) {
@@ -173,6 +177,10 @@ function buildTextAnswers(item) {
         let text = answer.text
         if (answer.status === "none") {
             text = QUESTION_SKIPPED
+
+            if (isStudent) {
+                text = QUESTION_SKIPPED_STUDENT
+            }
         }
 
         block.appendChild(createElement("p", "questions-text-value", text))
@@ -195,7 +203,7 @@ function buildCorrect(item) {
 }
 
 
-function buildQuestionCard(item, studentsCount) {
+function buildQuestionCard(item, answersTotal, isStudent) {
     const card = createElement("div", "questions-item")
 
     const head = createElement("div", "questions-item-head")
@@ -207,16 +215,21 @@ function buildQuestionCard(item, studentsCount) {
     titleRow.appendChild(title)
 
     head.appendChild(titleRow)
-    head.appendChild(createElement("p", "questions-item-sub", "Середня точність групи"))
+    let subText = QUESTION_SUB
+    if (isStudent) {
+        subText = QUESTION_SUB_STUDENT
+    }
+
+    head.appendChild(createElement("p", "questions-item-sub", subText))
 
     const body = createElement("div", "questions-item-body")
     const leftPart = buildLeft(item)
     const right = createElement("div", "questions-item-right")
 
     if (item.is_text) {
-        right.appendChild(buildTextAnswers(item))
+        right.appendChild(buildTextAnswers(item, isStudent))
     } else {
-        right.appendChild(buildOptions(item, studentsCount))
+        right.appendChild(buildOptions(item, answersTotal))
     }
 
     right.appendChild(buildCorrect(item))
@@ -231,11 +244,21 @@ function buildQuestionCard(item, studentsCount) {
 }
 
 
-function drawQuestionDonut(canvas, item) {
+function drawQuestionDonut(canvas, item, isStudent) {
     let values = [item.wrong, item.no_answer, item.correct]
     let colors = [QUESTION_RED, QUESTION_GRAY, QUESTION_GREEN]
 
-    if (item.correct + item.wrong + item.no_answer === 0) {
+    if (isStudent) {
+        values = [item.wrong, item.correct]
+        colors = [QUESTION_RED, QUESTION_GREEN]
+    }
+
+    let valuesSum = 0
+    values.forEach((value) => {
+        valuesSum += value
+    })
+
+    if (valuesSum === 0) {
         values = [1]
         colors = [QUESTION_EMPTY]
     }
@@ -278,8 +301,20 @@ function drawQuestionDonut(canvas, item) {
 
 
 function fillQuestionsStats(data) {
-    questionsStudentsCount.textContent = data.students_count
     questionsCount.textContent = data.questions_count
+
+    if (data.me) {
+        questionsStudentsCount.textContent = `${data.me.place}`
+        questionsAccuracy.textContent = `${data.me.accuracy}%`
+
+        const myPoints = data.me.points.toLocaleString("uk-UA")
+        const myPointsMax = data.me.points_max.toLocaleString("uk-UA")
+        questionsPoints.textContent = `${myPoints}/${myPointsMax}`
+
+        return
+    }
+
+    questionsStudentsCount.textContent = data.students_count
     questionsAccuracy.textContent = `${data.total_percent}%`
 
     const pointsSum = data.points_sum.toLocaleString("uk-UA")
@@ -296,11 +331,16 @@ function fillQuestionsGrid(data) {
 
     questionsGrid.innerHTML = ""
 
+    let isStudent = false
+    if (data.me) {
+        isStudent = true
+    }
+
     data.questions.forEach((item) => {
-        const built = buildQuestionCard(item, data.students_count)
+        const built = buildQuestionCard(item, data.answers_total, isStudent)
 
         questionsGrid.appendChild(built.card)
-        drawQuestionDonut(built.canvas, item)
+        drawQuestionDonut(built.canvas, item, isStudent)
     })
 
     questionsGrid.scrollTop = 0

@@ -440,3 +440,25 @@
         width: 100%;
     }
 }
+
+@media (min-width: 751px){
+    .questions-item-title-row{
+        align-items: flex-start;
+    }
+
+    .questions-list .questions-item-title{
+        min-height: 2.4em;
+    }
+
+    .questions-item-body{
+        flex: 1;
+    }
+
+    .questions-correct{
+        margin-top: auto;
+    }
+
+    .questions-list .questions-correct-text{
+        min-height: 2.5em;
+    }
+}

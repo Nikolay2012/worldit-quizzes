@@ -25,6 +25,10 @@ function hasAnswered() {
     return isAnswered || isTextAnswered
 }
 
+function isPhone() {
+    return window.matchMedia("(max-width: 750px)").matches
+}
+
 function isManyQuestion() {
     return answersBlock.classList.contains("many")
 }
@@ -48,6 +52,16 @@ if (answersBlock) {
 
         if (isManyQuestion()) {
             card.classList.toggle("chosen")
+            updateSendButton()
+            return
+        }
+
+        if (isPhone()) {
+            answersBlock.querySelectorAll(".answer.chosen").forEach((chosenCard) => {
+                chosenCard.classList.remove("chosen")
+            })
+
+            card.classList.add("chosen")
             updateSendButton()
             return
         }
@@ -83,10 +97,17 @@ sendAnswersButton.addEventListener("click", () => {
     answersBlock.classList.add("locked")
     sendAnswersButton.disabled = true
 
-    roomSocket.send(JSON.stringify({
-        action: "answer",
-        answer_ids: answerIds,
-    }))
+    if (isManyQuestion()) {
+        roomSocket.send(JSON.stringify({
+            action: "answer",
+            answer_ids: answerIds,
+        }))
+    } else {
+        roomSocket.send(JSON.stringify({
+            action: "answer",
+            answer_id: answerIds[0],
+        }))
+    }
 })
 
 roomSocket.addEventListener("message", (event) => {
@@ -105,7 +126,6 @@ roomSocket.addEventListener("message", (event) => {
 
     modal.querySelector(".points-value").textContent = data.points
     formatPoints(modal)
-    // modal.querySelector(".correct-text").textContent = data.correct_text
 
     const passed = Date.now() - chosenAt
     const wait = Math.max(0, CARD_ANIMATION_TIME - passed)
@@ -150,7 +170,8 @@ document.addEventListener("question:changed", (event) => {
     isAnswered = false
     chosenAt = 0
 
-    sendAnswersButton.classList.toggle("hidden", !data.is_many)
+    sendAnswersButton.classList.toggle("hidden", data.is_text)
+    sendAnswersButton.classList.toggle("one-answer", !data.is_many)
     updateSendButton()
 
     clearTimeout(modalTimer)

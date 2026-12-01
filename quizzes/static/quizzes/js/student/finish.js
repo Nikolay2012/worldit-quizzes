@@ -26,6 +26,12 @@ const MY_RESULT_TEXTS = {
     none: "Пропущено",
 }
 
+const MY_RESULT_MARKS = {
+    correct: "✓",
+    wrong: "×",
+    none: "-",
+}
+
 let myChart = null
 
 
@@ -44,12 +50,16 @@ function buildMyRow(row) {
 
     const number = document.createElement("span")
     number.classList.add("my-col-number")
-    number.textContent = row.number
+    number.textContent = String(row.number).padStart(2, "0")
 
     const question = document.createElement("span")
     question.classList.add("my-col-question")
     question.textContent = row.question
     question.title = row.question
+
+    const answerLabel = document.createElement("span")
+    answerLabel.classList.add("my-answer-label")
+    answerLabel.textContent = "Ваша відповідь"
 
     const answer = document.createElement("span")
     answer.classList.add("my-col-answer")
@@ -63,10 +73,19 @@ function buildMyRow(row) {
 
     const result = document.createElement("span")
     result.classList.add("my-col-result", row.status)
-    result.textContent = MY_RESULT_TEXTS[row.status]
+
+    const resultMark = document.createElement("span")
+    resultMark.classList.add("my-result-mark")
+    resultMark.textContent = MY_RESULT_MARKS[row.status]
+
+    const resultText = document.createTextNode(MY_RESULT_TEXTS[row.status])
+
+    result.appendChild(resultMark)
+    result.appendChild(resultText)
 
     line.appendChild(number)
     line.appendChild(question)
+    line.appendChild(answerLabel)
     line.appendChild(answer)
     line.appendChild(result)
 

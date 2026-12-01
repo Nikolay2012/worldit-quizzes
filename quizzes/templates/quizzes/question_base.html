@@ -24,6 +24,8 @@
     </div>
 
     <div class="lobby" data-room-id="{{ room.id }}" data-finish-url="{% block finish_url %}{% endblock %}" data-time-left="{{ room.time_left }}" data-time-stopped="{% if room.all_answered %}true{% endif %}" data-paused="{% if room.question_paused_at %}true{% endif %}">
+        {% block mobile_bar %}{% endblock %}
+
         <section class="card lobby-card question-card">
             <span class="info-title">Запитання {{ room.question_number }} / {{ room.quiz.questions.count }}</span>
 

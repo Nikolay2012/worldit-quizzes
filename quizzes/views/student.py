@@ -6,7 +6,7 @@ from django.contrib.auth.decorators import login_required
 
 from WorldIT.decorators import required_type
 from ..models import QuizSession, QuizAttempt, AttemptAnswer
-from ..services import join_room, shuffle_answers, get_student_result, get_questions_list
+from ..services import join_room, shuffle_answers, get_student_result, get_questions_list, get_student_summary
 
 
 student_only = [
@@ -151,4 +151,7 @@ class StudentQuestionsListView(View):
         if not can_see_results(room, student):
             return JsonResponse({"error": "Немає доступу"}, status = 403)
 
-        return JsonResponse(get_questions_list(room, hide_names = True))
+        data = get_questions_list(room, hide_names = True, student_id = student.id)
+        data["me"] = get_student_summary(room, student.id)
+
+        return JsonResponse(data)
