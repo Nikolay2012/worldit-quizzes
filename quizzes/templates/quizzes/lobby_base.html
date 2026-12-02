@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="{% static 'quizzes/css/lobby/layout.css' %}">
     <link rel="stylesheet" href="{% static 'quizzes/css/lobby/participants.css' %}">
     <link rel="stylesheet" href="{% static 'quizzes/css/lobby/info.css' %}">
+    <link rel="stylesheet" href="{% static 'quizzes/css/lobby/mobile.css' %}">
 {% endblock %}
 
 {% block main %}
@@ -23,7 +24,16 @@
     </div>
 
     <div class="lobby" data-room-id="{{ room.id }}">
-        {% block mobile_bar %}{% endblock %}
+        <div class="mobile-bar">
+            <div class="mobile-status">
+                <span class="mobile-status-text">Кімната очікування</span>
+            </div>
+
+            <button class="mobile-panel-btn" type="button" aria-label="Учасники">
+                <img src="{% static 'quizzes/img/question/info.svg' %}" alt="">
+            </button>
+        </div>
+
         <section class="card lobby-card lobby-info">
             {% block lobby_left %}
                 <span class="info-title">{{ room.quiz.course.name|default:"Програмування" }}</span>
@@ -43,6 +53,13 @@
         </section>
 
         <section class="card lobby-card lobby-people">
+            <div class="mobile-panel-head">
+                <button class="mobile-panel-back" type="button" aria-label="Назад">
+                    <img src="{% static 'quizzes/img/finish/arrow-left.svg' %}" alt="">
+                </button>
+                <p class="mobile-panel-title">{% block panel_title %}Учасники{% endblock %}</p>
+            </div>
+
             {% block lobby_people %}
                 {% include 'quizzes/includes/participants.html' %}
             {% endblock %}
@@ -56,4 +73,5 @@
     {{ block.super }}
 
     <script src="{% static 'quizzes/js/lobby/participants.js' %}"></script>
+    <script src="{% static 'quizzes/js/student/mobilePanel.js' %}"></script>
 {% endblock %}

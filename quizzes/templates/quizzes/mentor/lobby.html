@@ -5,32 +5,35 @@
     {{ block.super }}
     <link rel="stylesheet" href="{% static 'quizzes/css/mentor/lobby/info.css' %}">
     <link rel="stylesheet" href="{% static 'quizzes/css/mentor/lobby/qr_modal.css' %}">
+    <link rel="stylesheet" href="{% static 'quizzes/css/mentor/lobby/mobile.css' %}">
 {% endblock %}
+
+{% block panel_title %}Панель ментора{% endblock %}
 
 {% block content %}
     {% include 'quizzes/includes/modals/qr_modal.html' %}
 {% endblock %}
 
 {% block lobby_info %}
-    <div class="join-data" data-code="{{ room.code }}">                         
-        <div class="code-data">                         
-            <p class="code-label">Код приєднання</p>     
-            <p class="code-value">{{ room.code_display }}</p>    
+    <div class="join-data" data-code="{{ room.code }}">
+        <div class="code-data">
+            <p class="code-label">Код приєднання</p>
+            <p class="code-value">{{ room.code_display }}</p>
             <p class="code-hint">Введіть код на сторінці приєднання до вікторини</p>
         </div>
 
         <button class="button outline-btn copy-code" type="button">Копіювати код</button>
     </div>
-    
+
     <div class="separator"></div>
 
-    <div class="request-block">                                    
-        <div class="request-text">                                 
+    <div class="request-block">
+        <div class="request-text">
             <p class="request-title">Запросіть свою групу</p>
             <p class="request-hint">Скопіюйте запрошення та надішліть його учням.<br>За посиланням вони одразу потраплять у цю кімнату.</p>
         </div>
 
-        <div class="request-buttons">                              
+        <div class="request-buttons">
             <button class="button outline-btn copy-request" type="button">Копіювати запрошення</button>
             <button class="button outline-btn show-qr" type="button">Показати QR-код</button>
         </div>
@@ -50,8 +53,6 @@
         </form>
     </div>
 {% endblock %}
-
-
 
 {% block scripts %}
     {{ block.super }}

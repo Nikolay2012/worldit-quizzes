@@ -365,5 +365,6 @@ async function openQuestionsList() {
 questionsOpenBtn.addEventListener("click", openQuestionsList)
 questionsBackBtn.addEventListener("click", hideQuestionsView)
 
+
 const questionsThemeObserver = new MutationObserver(updateQuestionsTheme)
 questionsThemeObserver.observe(document.body, { attributes: true, attributeFilter: ["class"] })

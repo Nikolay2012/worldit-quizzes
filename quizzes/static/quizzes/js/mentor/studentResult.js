@@ -37,6 +37,12 @@ const RESULT_TEXTS = {
     none: "Без відповіді",
 }
 
+const RESULT_TEXT_MARKS = {
+    correct: "✓",
+    wrong: "×",
+    none: "-",
+}
+
 
 function showStudentView() {
     finishPageTitle.textContent = STUDENT_TITLE
@@ -85,12 +91,16 @@ function buildStudentRow(row) {
 
     const number = document.createElement("span")
     number.classList.add("student-col-number")
-    number.textContent = row.number
+    number.textContent = String(row.number).padStart(2, "0")
 
     const question = document.createElement("span")
     question.classList.add("student-col-question")
     question.textContent = row.question
     question.title = row.question
+
+    const answerLabel = document.createElement("span")
+    answerLabel.classList.add("student-answer-label")
+    answerLabel.textContent = "Відповідь учня"
 
     const answer = document.createElement("span")
     answer.classList.add("student-col-answer")
@@ -104,10 +114,19 @@ function buildStudentRow(row) {
 
     const result = document.createElement("span")
     result.classList.add("student-col-result", row.status)
-    result.textContent = RESULT_TEXTS[row.status]
+
+    const resultMark = document.createElement("span")
+    resultMark.classList.add("student-result-mark")
+    resultMark.textContent = RESULT_TEXT_MARKS[row.status]
+
+    const resultText = document.createTextNode(RESULT_TEXTS[row.status])
+
+    result.appendChild(resultMark)
+    result.appendChild(resultText)
 
     line.appendChild(number)
     line.appendChild(question)
+    line.appendChild(answerLabel)
     line.appendChild(answer)
     line.appendChild(result)
 

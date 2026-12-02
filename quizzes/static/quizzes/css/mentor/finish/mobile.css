@@ -1,0 +1,551 @@
+.finish-students .mobile-panel-btn,
+.finish-summary .mobile-panel-back,
+.finish-row .finish-row-numbers,
+.finish-row .finish-row-total,
+.finish-review .finish-range-title,
+.finish-review .finish-range-hint,
+.student-row .student-answer-label,
+.student-row .student-result-mark{
+    display: none;
+}
+
+@media (max-width: 750px){
+    main:has(.lobby.finish){
+        padding-top: 76px;
+        padding-bottom: 24px;
+    }
+
+    main:has(.lobby.finish:not(.questions-mode):not(.student-mode)) .page-title{
+        display: none;
+    }
+
+    main:has(.lobby.finish:not(.questions-mode):not(.student-mode):not(.show-panel)){
+        height: 100vh;
+        height: 100dvh;
+        padding-bottom: 16px;
+        overflow: hidden;
+    }
+
+    main:has(.lobby.finish) .page-title{
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    main:has(.lobby.finish) .page-title h2{
+        font-size: 24px;
+        font-weight: 600;
+        line-height: 32px;
+    }
+
+    main:has(.lobby.finish.student-mode) .page-title h2{
+        font-size: 19px;
+        font-weight: 700;
+        line-height: 23px;
+    }
+
+    main:has(.lobby.finish) .page-title .student-title-badge{
+        display: none;
+    }
+
+    .page-title .finish-actions{
+        align-self: center;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .page-title .finish-actions.finish-hidden{
+        display: none;
+    }
+
+    .finish-badge{
+        padding: 6px;
+        line-height: 15px;
+    }
+
+    .export-btn{
+        height: 40px;
+        padding: 0 16px;
+        gap: 8px;
+    }
+
+    .export-btn img{
+        width: 16px;
+        height: 16px;
+    }
+
+    .lobby.finish,
+    .lobby.finish.student-mode,
+    .lobby.finish.questions-mode{
+        flex: none;
+        min-height: auto;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .lobby.finish:not(.questions-mode):not(.student-mode):not(.show-panel){
+        flex: 1;
+        min-height: 0;
+    }
+
+    .lobby.finish .finish-students,
+    .lobby.finish .finish-summary,
+    .lobby.finish .student-result,
+    .lobby.finish .student-summary{
+        flex: none;
+        width: auto;
+        min-height: auto;
+        margin: 0 -8px;
+        padding: 16px;
+        gap: 16px;
+        overflow: visible;
+    }
+
+    .lobby.finish .finish-students{
+        flex: 1;
+        min-height: 0;
+        gap: 19px;
+    }
+
+    .lobby.finish .finish-summary{
+        margin: 0;
+        gap: 18px;
+        display: none;
+    }
+
+    .lobby.finish.show-panel .finish-summary:not(.finish-hidden){
+        display: flex;
+    }
+
+    .lobby.finish.show-panel .finish-students{
+        display: none;
+    }
+
+    .mobile-panel-btn,
+    .mobile-panel-back{
+        width: 36px;
+        height: 36px;
+        flex-shrink: 0;
+        padding: 0;
+        border: 1px solid var(--quiz-card-border);
+        border-radius: 6px;
+        background-color: var(--quiz-card);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+    }
+
+    .mobile-panel-btn img,
+    .mobile-panel-back img{
+        width: 16px;
+        height: 16px;
+    }
+
+    .finish-students .mobile-panel-btn,
+    .finish-summary .mobile-panel-back{
+        display: flex;
+    }
+
+    .finish-head{
+        gap: 19px;
+    }
+
+    .lobby.finish .finish-info{
+        align-self: flex-start;
+        padding: 6px;
+    }
+
+    .finish-title-row{
+        flex-wrap: wrap;
+        gap: 19px 8px;
+    }
+
+    .finish-title-box{
+        flex: 1;
+        min-width: 0;
+        gap: 18px;
+    }
+
+    .finish-students .finish-title{
+        font-size: 20px;
+        font-weight: 700;
+        line-height: 24px;
+    }
+
+    .lobby.finish .finish-count{
+        padding: 6px;
+    }
+
+    .finish-controls{
+        width: 100%;
+    }
+
+    .finish-controls .finish-select{
+        display: none;
+    }
+
+    .finish-controls .finish-questions-btn{
+        flex: 1;
+        height: 40px;
+        padding: 0 16px;
+    }
+
+    .finish-table{
+        flex: 1;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    .finish-table-head{
+        display: none;
+    }
+
+    .finish-rows{
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        gap: 8px;
+    }
+
+    .finish-rows .finish-row{
+        flex-shrink: 0;
+        min-height: 0;
+        padding: 4px 8px;
+        border-radius: 12px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .finish-rows .finish-name-col{
+        width: auto;
+        gap: 8px;
+    }
+
+    .finish-avatar{
+        width: 26px;
+        height: 26px;
+    }
+
+    .finish-row .finish-row-numbers,
+    .finish-rows .finish-cells{
+        flex: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .finish-cell{
+        width: 24px;
+        height: 24px;
+    }
+
+    .finish-row-numbers .finish-cell{
+        font-weight: 400;
+        color: var(--quiz-text-numbers);
+    }
+
+    .finish-rows .finish-points-col,
+    .finish-rows .finish-accuracy-col{
+        display: none;
+    }
+
+    .finish-row .finish-row-total{
+        display: block;
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 16px;
+        color: var(--quiz-text);
+    }
+
+    .finish-legend{
+        flex-wrap: wrap;
+        gap: 8px 4px;
+    }
+
+    .finish-legend-item{
+        gap: 8px;
+    }
+
+    .finish-legend-text{
+        white-space: nowrap;
+    }
+
+    .finish-review{
+        padding: 20px;
+        gap: 6px;
+    }
+
+    .finish-review .finish-review-title,
+    .finish-review .finish-review-hint{
+        display: none;
+    }
+
+    .finish-review .finish-range-title,
+    .finish-review .finish-range-hint{
+        display: block;
+    }
+
+    .finish-review .finish-range-title{
+        line-height: 17px;
+    }
+
+    .finish-review .finish-range-hint{
+        line-height: 15px;
+    }
+
+    .finish-summary-head{
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: 18px 8px;
+    }
+
+    .finish-summary-text{
+        display: contents;
+    }
+
+    .finish-summary .finish-summary-title{
+        font-size: 19px;
+        font-weight: 700;
+        line-height: 23px;
+    }
+
+    .finish-summary .finish-summary-sub{
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    .finish-summary .finish-percent{
+        font-size: 19px;
+        line-height: 23px;
+    }
+
+    .finish-donut{
+        height: auto;
+        padding: 16px 0;
+    }
+
+    .finish-donut-chart{
+        width: 160px;
+        height: 160px;
+    }
+
+    .finish-donut-center{
+        gap: 4px;
+    }
+
+    .finish-groups{
+        gap: 18px;
+    }
+
+    .finish-summary .finish-groups-title{
+        line-height: 18px;
+    }
+
+    .finish-groups-list{
+        gap: 10px;
+    }
+
+    .finish-group{
+        min-height: 15px;
+        gap: 8px;
+    }
+
+    .finish-group-label{
+        width: 70px;
+    }
+
+    .finish-group-track{
+        height: 12px;
+    }
+
+    .finish-group-count{
+        width: auto;
+    }
+
+    .finish-bottom{
+        margin-top: 0;
+        padding-top: 20px;
+        gap: 10px;
+    }
+
+    .finish-summary .finish-total{
+        line-height: 16px;
+    }
+
+    .finish-summary .finish-note{
+        max-width: none;
+    }
+
+    .lobby.finish .student-result{
+        position: relative;
+        gap: 24px;
+    }
+
+    .lobby.finish .student-course{
+        position: absolute;
+        top: 22.5px;
+        right: 16px;
+        padding: 6px;
+    }
+
+    .student-top{
+        gap: 24px;
+    }
+
+    .student-result .student-back{
+        align-self: flex-start;
+        height: 40px;
+        padding: 0 16px;
+        gap: 8px;
+    }
+
+    .student-back img{
+        width: 16px;
+        height: 16px;
+    }
+
+    .student-name-box{
+        min-height: 37px;
+        padding: 4px 8px;
+        gap: 8px;
+    }
+
+    .student-cards{
+        gap: 8px;
+    }
+
+    .student-card{
+        padding: 20px;
+        gap: 13px;
+    }
+
+    .student-card .student-card-label{
+        line-height: 15px;
+    }
+
+    .student-card .student-card-value{
+        line-height: 29px;
+    }
+
+    .student-answers .student-answers-title{
+        line-height: 23px;
+    }
+
+    .student-answers{
+        min-height: auto;
+        padding: 0;
+        gap: 16px;
+        background-color: transparent;
+    }
+
+    .student-answers-head{
+        gap: 6px;
+    }
+
+    .student-badge{
+        padding: 4px 10px;
+    }
+
+    .student-table{
+        overflow: visible;
+        background-color: transparent;
+    }
+
+    .student-rows{
+        overflow: visible;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .student-row{
+        height: auto;
+        padding: 12px;
+        border-bottom: none;
+        border-radius: 8px;
+        background-color: var(--quiz-block);
+        display: block;
+    }
+
+    .student-row.student-table-head{
+        display: none;
+    }
+
+    .student-row span{
+        padding: 0;
+        display: block;
+        white-space: normal;
+        overflow: visible;
+        overflow-wrap: anywhere;
+        font-size: 14px;
+        line-height: 17px;
+    }
+
+    .student-row .student-col-number{
+        width: auto;
+        margin-right: 6px;
+        display: inline;
+        font-weight: 700;
+    }
+
+    .student-row .student-col-question{
+        display: inline;
+        font-weight: 700;
+    }
+
+    .student-row .student-answer-label{
+        margin-top: 10px;
+        display: block;
+        font-weight: 400;
+    }
+
+    .student-row .student-col-answer{
+        font-weight: 400;
+    }
+
+    .student-row .student-col-result{
+        width: auto;
+        margin-top: 10px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .student-row .student-result-mark{
+        flex-shrink: 0;
+        display: block;
+        color: inherit;
+    }
+
+    .student-summary{
+        gap: 24px;
+    }
+
+    .student-chart{
+        height: 280px;
+        gap: 8px;
+        padding: 0;
+    }
+
+    .student-summary .student-chart-axis-y{
+        padding-left: 32px;
+    }
+
+    .student-totals{
+        margin-top: 0;
+        gap: 8px;
+    }
+
+    .student-totals-row{
+        gap: 8px;
+    }
+
+    .student-total{
+        padding: 12px 10px;
+        gap: 8px;
+    }
+}

@@ -18,7 +18,7 @@
     main:has(.student-finish) .page-title h2{
         font-size: 24px;
         font-weight: 600;
-        line-height: 29px;
+        line-height: 32px;
     }
 
     main:has(.student-finish) .page-title .wait-title{
@@ -35,8 +35,7 @@
     }
 
     .lobby.finish.student-finish .my-result,
-    .lobby.finish.student-finish .my-summary,
-    .lobby.finish.student-finish .questions-list{
+    .lobby.finish.student-finish .my-summary{
         flex: none;
         width: auto;
         min-height: auto;
@@ -94,7 +93,19 @@
 
     .lobby.finish.student-finish .my-card{
         padding: 20px;
-        gap: 16px;
+        gap: 13px;
+    }
+
+    .lobby.finish.student-finish .my-card-label{
+        line-height: 15px;
+    }
+
+    .lobby.finish.student-finish .my-card-value{
+        line-height: 29px;
+    }
+
+    .lobby.finish.student-finish .my-answers-title{
+        line-height: 23px;
     }
 
     .lobby.finish.student-finish .my-answers{
@@ -116,7 +127,6 @@
         overflow: visible;
         background-color: transparent;
     }
-
 
     .lobby.finish.student-finish .my-rows{
         overflow: visible;
@@ -181,155 +191,5 @@
     .lobby.finish.student-finish .my-row .my-result-mark{
         flex-shrink: 0;
         color: inherit;
-    }
-
-    .lobby.finish.student-finish.questions-mode{
-        flex: none;
-        min-height: auto;
-    }
-
-    .lobby.finish.student-finish .questions-head{
-        flex-direction: column-reverse;
-        align-items: flex-start;
-        gap: 16px;
-    }
-
-    .lobby.finish.student-finish .questions-list .questions-title{
-        font-size: 24px;
-        line-height: 29px;
-    }
-
-    .lobby.finish.student-finish .questions-back-btn{
-        height: 40px;
-        padding: 0 16px;
-    }
-
-    .lobby.finish.student-finish .questions-stats{
-        height: auto;
-        flex-direction: column;
-        flex-wrap: nowrap;
-        gap: 8px;
-    }
-
-    .lobby.finish.student-finish .questions-stat{
-        flex: none;
-        min-height: 89px;
-        padding: 16px;
-        justify-content: space-between;
-        gap: 16px;
-    }
-
-    .lobby.finish.student-finish .questions-grid{
-        min-height: auto;
-        flex-direction: column;
-        flex-wrap: nowrap;
-        gap: 16px;
-        overflow: visible;
-    }
-
-    .lobby.finish.student-finish .questions-item{
-        width: 100%;
-        padding: 16px;
-        gap: 16px;
-    }
-
-    .lobby.finish.student-finish .questions-item-head{
-        gap: 6px;
-    }
-
-    .lobby.finish.student-finish .questions-item-title-row{
-        align-items: flex-start;
-        gap: 8px;
-    }
-
-    .lobby.finish.student-finish .questions-list .questions-item-number{
-        padding: 6px;
-    }
-
-    .lobby.finish.student-finish .questions-list .questions-item-title{
-        -webkit-line-clamp: unset;
-        overflow: visible;
-    }
-
-    .lobby.finish.student-finish .questions-item-body{
-        flex-direction: column;
-        gap: 16px;
-    }
-
-    .lobby.finish.student-finish .questions-item-left{
-        width: 100%;
-        gap: 16px;
-    }
-
-    .lobby.finish.student-finish .questions-donut{
-        height: auto;
-        padding: 16px 0;
-    }
-
-    .lobby.finish.student-finish .questions-donut-chart{
-        width: 129px;
-        height: 129px;
-    }
-
-    .lobby.finish.student-finish .questions-donut-center{
-        gap: 2px;
-    }
-
-    .lobby.finish.student-finish .questions-legend{
-        gap: 8px;
-    }
-
-    .lobby.finish.student-finish .questions-legend-row{
-        height: 16px;
-    }
-
-    .lobby.finish.student-finish .questions-legend-name{
-        gap: 4px;
-    }
-
-    .lobby.finish.student-finish .questions-dot{
-        width: 8px;
-        height: 8px;
-    }
-
-    .lobby.finish.student-finish .questions-item-right{
-        gap: 16px;
-    }
-
-    .lobby.finish.student-finish .questions-options{
-        gap: 12px;
-    }
-
-    .lobby.finish.student-finish .questions-option{
-        gap: 6px;
-    }
-
-    .lobby.finish.student-finish .questions-option-row{
-        gap: 8px;
-    }
-
-    .lobby.finish.student-finish .questions-option-track{
-        height: 10px;
-    }
-
-    .lobby.finish.student-finish .questions-text-answers{
-        flex: none;
-        overflow: visible;
-        gap: 8px;
-    }
-
-    .lobby.finish.student-finish .questions-list .questions-text-answer{
-        padding: 8px 12px;
-        gap: 4px;
-    }
-
-    .lobby.finish.student-finish .questions-correct{
-        padding: 16px;
-        gap: 8px;
-    }
-
-    .lobby.finish.student-finish .questions-list .questions-correct-text{
-        -webkit-line-clamp: unset;
-        overflow: visible;
     }
 }

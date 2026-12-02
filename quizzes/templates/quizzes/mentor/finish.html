@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="{% static 'quizzes/css/mentor/finish/student.css' %}">
     <link rel="stylesheet" href="{% static 'quizzes/css/mentor/finish/student-summary.css' %}">
     <link rel="stylesheet" href="{% static 'quizzes/css/mentor/finish/questions.css' %}">
+    <link rel="stylesheet" href="{% static 'quizzes/css/mentor/finish/mobile.css' %}">
 {% endblock %}
 
 {% block main %}
@@ -44,6 +45,10 @@
                         <h2 class="finish-title">Усі студенти</h2>
                         <span class="info-title finish-count">0</span>
                     </div>
+
+                    <button class="mobile-panel-btn" type="button" aria-label="Загальна успішність">
+                        <img src="{% static 'quizzes/img/question/info.svg' %}" alt="">
+                    </button>
 
                     <div class="finish-controls">
                         <button class="finish-questions-btn" type="button">Перелік питань</button>
@@ -89,11 +94,17 @@
             <div class="finish-review">
                 <p class="finish-review-title">Перегляд відповідей</p>
                 <p class="finish-review-hint">Оберіть студента або позначку відповіді, щоб побачити деталі.</p>
+                <p class="finish-review-title finish-range-title"></p>
+                <p class="finish-review-hint finish-range-hint"></p>
             </div>
         </section>
 
         <section class="card lobby-card finish-summary">
             <div class="finish-summary-head">
+                <button class="mobile-panel-back" type="button" aria-label="Назад">
+                    <img src="{% static 'quizzes/img/finish/arrow-left.svg' %}" alt="">
+                </button>
+
                 <div class="finish-summary-text">
                     <p class="finish-summary-title">Загальна успішність</p>
                     <p class="finish-summary-sub">Середня точність групи</p>
@@ -253,4 +264,5 @@
     <script src="{% static 'quizzes/js/mentor/finish.js' %}"></script>
     <script src="{% static 'quizzes/js/mentor/studentResult.js' %}"></script>
     <script src="{% static 'quizzes/js/mentor/questionsList.js' %}"></script>
+    <script src="{% static 'quizzes/js/student/mobilePanel.js' %}"></script>
 {% endblock %}

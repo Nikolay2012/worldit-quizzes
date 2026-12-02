@@ -13,6 +13,8 @@ const finishDonutTotal = document.querySelector(".finish-donut-total")
 const finishGroupsList = document.querySelector(".finish-groups-list")
 const finishTotal = document.querySelector(".finish-total")
 const finishNote = document.querySelector(".finish-note")
+const finishRangeTitle = document.querySelector(".finish-range-title")
+const finishRangeHint = document.querySelector(".finish-range-hint")
 
 const GROUP_COLORS = ["#00BC7D", "#00865F", "#767B9C", "#FF9B54", "#DC3545"]
 
@@ -49,6 +51,9 @@ function fillHead(stats) {
     }
 
     finishCount.textContent = stats.students_count
+
+    finishRangeTitle.textContent = `Запитання 1–${stats.questions_count}`
+    finishRangeHint.textContent = `Позначки зліва направо відповідають запитанням 1–${stats.questions_count}. Натисніть, щоб переглянути деталі.`
 }
 
 
@@ -94,6 +99,16 @@ function buildRow(student) {
     nameCol.appendChild(avatar)
     nameCol.appendChild(name)
 
+    const numbers = document.createElement("div")
+    numbers.classList.add("finish-row-numbers")
+
+    student.results.forEach((result, index) => {
+        const number = document.createElement("span")
+        number.classList.add("finish-cell")
+        number.textContent = index + 1
+        numbers.appendChild(number)
+    })
+
     const cells = document.createElement("div")
     cells.classList.add("finish-cells")
 
@@ -112,10 +127,16 @@ function buildRow(student) {
     accuracy.classList.add("finish-accuracy-col")
     accuracy.textContent = `${student.accuracy}%`
 
+    const total = document.createElement("p")
+    total.classList.add("finish-row-total")
+    total.textContent = `${student.points.toLocaleString("uk-UA")} балів · Точність ${student.accuracy}%`
+
     row.appendChild(nameCol)
+    row.appendChild(numbers)
     row.appendChild(cells)
     row.appendChild(points)
     row.appendChild(accuracy)
+    row.appendChild(total)
 
     return row
 }
