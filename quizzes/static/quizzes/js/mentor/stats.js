@@ -311,6 +311,8 @@ function drawLine(stats) {
         }
     }
 
+    const isMobile = window.matchMedia("(max-width: 750px)").matches
+
     lineChart = new Chart(lineCanvas, {
         type: "line",
         data: {
@@ -332,22 +334,29 @@ function drawLine(stats) {
         options: {
             responsive: true,
             maintainAspectRatio: false,
-            layout: { padding: { top: 28, right: 20 } },
+            layout: { padding: { top: 28, right: isMobile ? 0 : 20 }, autoPadding: !isMobile },
             scales: {
                 y: {
                     min: 0,
                     max: 100,
+                    afterFit: (scale) => {
+                        if (isMobile && scale._labelSizes) {
+                            scale.width = Math.ceil(scale._labelSizes.widest.width) + 8
+                        }
+                    },
                     ticks: {
                         stepSize: 25,
                         color: COLOR_META,
                         font: { size: 10 },
                         padding: 8,
+                        crossAlign: isMobile ? "far" : "near",
                         callback: (value) => `${value}%`,
                     },
                     grid: { color: COLOR_GRID, lineWidth: 1, drawTicks: false },
                     border: { display: false },
                 },
                 x: {
+                    offset: isMobile,
                     ticks: { color: COLOR_META, font: { size: 11 } },
                     grid: { display: false },
                     border: { display: false },

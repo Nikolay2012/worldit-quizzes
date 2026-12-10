@@ -15,4 +15,8 @@ document.addEventListener("question:changed", (event) => {
     const data = event.detail
     panelSub.textContent = `Запитання ${data.number} з ${data.total}`
     questionHint.textContent = data.type
+
+    document.querySelectorAll(".progress-step").forEach((step, index) => {
+        step.classList.toggle("done", index < data.number)
+    })
 })

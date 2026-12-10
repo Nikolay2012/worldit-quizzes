@@ -1,7 +1,67 @@
+.lobby-info .mobile-info-title{
+    display: none;
+}
+
 @media (max-width: 750px){
-    .lobby-info{
+    .lobby:not(.show-panel){
+        display: flex;
+        flex-direction: column;
+    }
+
+    .lobby:not(.show-panel) .mobile-bar{
+        display: contents;
+    }
+
+    .lobby .mobile-status{
+        display: none;
+    }
+
+    .lobby .mobile-panel-btn{
+        order: 2;
+        align-self: flex-end;
+        width: 36px;
+        height: 36px;
+        margin-top: -36px;
+    }
+
+    .lobby:not(.show-panel) .lobby-people{
+        display: contents;
+    }
+
+    .lobby:not(.show-panel) .lobby-people .mobile-panel-head,
+    .lobby:not(.show-panel) .lobby-people .participants-box{
+        display: none;
+    }
+
+    .lobby-people .status-room{
+        order: 1;
+        min-height: 36px;
+        padding: 10.5px 44px 10.5px 0;
+    }
+
+    .lobby-people .control-room{
+        order: 3;
+        flex-shrink: 0;
+        margin: 20px 0 32px;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .lobby-people .start-form{
         flex: 1 0 auto;
-        gap: 16px;
+    }
+
+    .lobby-people .control-room .button{
+        height: 40px;
+        padding: 0 16px;
+        justify-content: center;
+    }
+
+    .lobby-info{
+        order: 4;
+        flex: 1 0 auto;
+        margin-bottom: 8px;
+        gap: 24px;
     }
 
     .lobby-info .info-title{
@@ -12,30 +72,33 @@
         gap: 8px;
     }
 
+    .lobby-info .desktop-info-title{
+        display: none;
+    }
+
+    .lobby-info .mobile-info-title{
+        display: block;
+    }
+
     .lobby-info .main-info-text{
         font-size: 20px;
         line-height: 24px;
     }
 
-    .lobby-info .info-text .info-meta{
-        font-size: 14px;
-        line-height: 18px;
-    }
-
     .join-data{
         padding: 16px;
         flex-direction: column;
-        align-items: stretch;
+        align-items: flex-start;
         gap: 16px;
     }
 
     .join-data .code-data{
-        gap: 8px;
+        gap: 13px;
     }
 
     .join-data .code-value{
-        font-size: 32px;
-        line-height: 39px;
+        font-size: 36px;
+        line-height: 44px;
     }
 
     .request-block{
@@ -49,30 +112,117 @@
 
     .request-block .request-buttons{
         flex-direction: column;
+        align-items: flex-start;
         gap: 8px;
     }
 
     .lobby .copy-code,
-    .lobby .request-buttons .button,
-    .lobby-people .control-room .button{
-        width: 100%;
+    .lobby .request-buttons .button{
         height: 40px;
         padding: 0 16px;
         justify-content: center;
     }
 
     .lobby-info .info-part{
-        padding: 16px;
+        margin-top: 0;
+        padding: 20px;
         gap: 4px;
     }
 
-    .lobby-people .control-room{
-        flex-direction: column;
-        gap: 8px;
+    .lobby.show-panel .mobile-bar,
+    .lobby.show-panel .lobby-people .status-room,
+    .lobby.show-panel .lobby-people .control-room,
+    .lobby.show-panel .lobby-people .general-data{
+        display: none;
     }
 
-    .lobby-people .start-form{
+    .lobby.show-panel .lobby-people{
+        flex: 1 1 0;
+        min-height: 0;
+        margin: 16px 0 8px;
+        gap: 19px;
+    }
+
+    .lobby.show-panel .lobby-people .participants-box{
+        flex: 1 1 0;
+        min-height: 0;
+        gap: 19px;
+    }
+
+    .lobby-people .participants-head{
+        padding: 0 8px;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        color: var(--quiz-text-sub);
+    }
+
+    .lobby-people .participants-head-number{
+        width: 16px;
+        flex-shrink: 0;
+        font-size: 10px;
+        font-weight: 400;
+        line-height: 12px;
+    }
+
+    .lobby-people .participants-head-name{
+        font-size: 11px;
+        font-weight: 400;
+        line-height: 13px;
+    }
+
+    .lobby-people .participants-list .recipient{
+        position: relative;
+        flex-shrink: 0;
+        min-height: 37px;
+        padding: 0 8px 0 62px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: stretch;
+        gap: 0;
+        background-color: var(--quiz-row);
+    }
+
+    .lobby-people .recipient-number{
+        position: absolute;
+        top: 50%;
+        left: 8px;
+        transform: translateY(-50%);
+        display: block;
+        width: 20px;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 15px;
+        color: var(--quiz-text);
+    }
+
+    .lobby-people .participants-list .recipient-avatar{
+        position: absolute;
+        top: 50%;
+        left: 28px;
+        transform: translateY(-50%);
+        width: 26px;
+        height: 26px;
+    }
+
+    .lobby-people .participants-list .recipient-name{
         flex: none;
+        min-width: 0;
+        line-height: 15px;
+    }
+
+    .lobby-people .participants-list .recipient-status{
+        flex: none;
+    }
+
+    .lobby-people .participants-list .status-circle{
+        display: none;
+    }
+
+    .lobby-people .participants-list .status-text{
+        font-size: 10px;
+        line-height: 12px;
     }
 
     .modal.qr-modal{

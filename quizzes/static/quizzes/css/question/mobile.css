@@ -1,0 +1,230 @@
+.mobile-bar,
+.mobile-panel-head{
+    display: none;
+}
+
+@media (max-width: 750px){
+    main{
+        padding-top: 76px;
+        padding-bottom: 24px;
+    }
+
+    .page-title{
+        display: none;
+    }
+
+    .lobby{
+        gap: 0;
+    }
+
+    .mobile-bar{
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 24px;
+    }
+
+    .mobile-timer{
+        flex: 1;
+        height: 40px;
+        border-radius: 6px;
+        background-color: var(--quiz-timer-bg);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .mobile-timer img{
+        width: 16px;
+        height: 16px;
+    }
+
+    .mobile-timer .timer-value{
+        font-size: 20px;
+        font-weight: 700;
+        line-height: 24px;
+        color: rgba(13, 19, 63, 1);
+    }
+
+    .mobile-panel-btn{
+        width: 40px;
+        height: 40px;
+        flex-shrink: 0;
+        padding: 0;
+        border: 1px solid var(--quiz-card-border);
+        border-radius: 6px;
+        background-color: var(--quiz-card);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+    }
+
+    .mobile-panel-btn img{
+        width: 16px;
+        height: 16px;
+    }
+
+    .question-card,
+    .question-panel{
+        width: 100%;
+        padding: 16px;
+        border: 1px solid var(--quiz-card-border);
+        border-radius: 8px;
+        background-color: var(--quiz-card);
+        box-shadow:
+            0 -8px 0 8px var(--quiz-card),
+            0 8px 0 8px var(--quiz-card);
+    }
+
+    .question-panel{
+        display: none;
+    }
+
+    .lobby.show-panel .question-card{
+        display: none;
+    }
+
+    .lobby.show-panel .question-panel{
+        flex: 1 0 auto;
+        display: flex;
+    }
+
+    .question-card{
+        flex: 1 0 auto;
+        gap: 19px;
+        overflow: visible;
+    }
+
+    .question-card .info-title{
+        padding: 6px;
+    }
+
+    .question-progress{
+        gap: 10px;
+    }
+
+    .question-progress .progress-step{
+        height: 4px;
+    }
+
+    .question-card .info-text{
+        gap: 8px;
+    }
+
+    .question-card .main-info-text{
+        font-size: 20px;
+        line-height: 24px;
+    }
+
+    .question-card .answers{
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .question-card .answer{
+        width: 100%;
+        height: auto;
+        min-height: 135px;
+        padding: 24px;
+        gap: 16px;
+    }
+
+    .question-card .answer-head{
+        gap: 8px;
+    }
+
+    .question-card .answer-letter{
+        width: 35px;
+        height: 35px;
+    }
+
+    .question-card .answers:not(.locked) .answer:hover{
+        transform: none;
+    }
+
+    .question-card .answer.chosen{
+        z-index: auto;
+        transform: none;
+    }
+
+    .question-panel{
+        gap: 24px;
+    }
+
+    .question-panel .panel-top{
+        flex: none;
+        gap: 19px;
+    }
+
+    .mobile-panel-head{
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .mobile-panel-back{
+        width: 36px;
+        height: 36px;
+        flex-shrink: 0;
+        padding: 0;
+        border: 1px solid var(--quiz-card-border);
+        border-radius: 6px;
+        background-color: var(--quiz-card);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+    }
+
+    .mobile-panel-back img{
+        width: 16px;
+        height: 16px;
+    }
+
+    .question-panel .mobile-panel-title{
+        font-size: 19px;
+        font-weight: 700;
+        line-height: 23px;
+        color: var(--quiz-text);
+    }
+
+    .answered{
+        gap: 8px;
+    }
+
+    .answered .progress{
+        height: 6px;
+    }
+
+    .question-panel .rating-head{
+        padding: 0 8px;
+        gap: 4px;
+    }
+
+    .question-panel .rating-list{
+        flex: none;
+        overflow-y: visible;
+        gap: 10px;
+    }
+
+    .question-panel .rating-row{
+        min-height: 37px;
+        padding: 0 8px;
+        gap: 4px;
+    }
+
+    .question-panel .rating-number{
+        width: 16px;
+    }
+
+    .question-panel .rating-user{
+        gap: 8px;
+    }
+
+    .question-panel .rating-avatar{
+        width: 26px;
+        height: 26px;
+    }
+}

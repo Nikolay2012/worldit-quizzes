@@ -8,9 +8,36 @@
     <link rel="stylesheet" href="{% static 'quizzes/css/mentor/question/panel/controls.css' %}">
     <link rel="stylesheet" href="{% static 'quizzes/css/mentor/question/text-answer.css' %}">
     <link rel="stylesheet" href="{% static 'quizzes/css/mentor/question/stats.css' %}">
+    <link rel="stylesheet" href="{% static 'quizzes/css/question/progress.css' %}">
+
+    <link rel="stylesheet" href="{% static 'quizzes/css/question/mobile.css' %}">
+    <link rel="stylesheet" href="{% static 'quizzes/css/mentor/question/mobile.css' %}">
 {% endblock %}
 
 {% block finish_url %}{% url 'mentor_finish' room.id %}{% endblock %}
+
+{% block mobile_bar %}
+    <div class="mobile-bar">
+        <p class="mobile-stats-title">Статистика запитання</p>
+
+        <div class="mobile-timer">
+            <img src="{% static 'quizzes/img/question/clock.svg' %}" alt="">
+            <span class="timer-value">00:00</span>
+        </div>
+
+        <button class="mobile-panel-btn" type="button" aria-label="Учні й результати">
+            <img src="{% static 'quizzes/img/question/info.svg' %}" alt="">
+        </button>
+    </div>
+{% endblock %}
+
+{% block question_progress %}
+    <div class="question-progress">
+        {% for step in room.quiz.questions.all %}
+            <span class="progress-step {% if forloop.counter <= room.question_number %}done{% endif %}"></span>
+        {% endfor %}
+    </div>
+{% endblock %}
 
 {% block question_hint %}{% if question.is_text %}Учні вводять відповідь на своїх пристроях.{% else %}{{ question.get_type_display }}{% endif %}{% endblock %}
 
@@ -36,6 +63,13 @@
 
 {% block panel %}
     <div class="panel-top">
+        <div class="mobile-panel-head">
+            <button class="mobile-panel-back" type="button" aria-label="Назад до запитання">
+                <img src="{% static 'quizzes/img/finish/arrow-left.svg' %}" alt="">
+            </button>
+            <p class="mobile-panel-title">Учні й результати</p>
+        </div>
+
         <div class="panel-head">
             <div class="panel-title">
                 <p class="panel-name">Панель ментора</p>
@@ -94,4 +128,5 @@
     <script src="{% static 'quizzes/js/mentor/textAnswer.js' %}"></script>
     <script src="{% static 'js/chart.umd.js' %}"></script>
     <script src="{% static 'quizzes/js/mentor/stats.js' %}"></script>
+    <script src="{% static 'quizzes/js/student/mobilePanel.js' %}"></script>
 {% endblock %}

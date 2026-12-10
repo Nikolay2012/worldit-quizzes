@@ -9,9 +9,15 @@
         <span class="count-participants">{{ room.active_attempts|length }}</span>
     </div>
 
+    <div class="participants-head">
+        <span class="participants-head-number">№</span>
+        <span class="participants-head-name">Учасник</span>
+    </div>
+
     <div class="participants-list" data-avatar="{% static 'quizzes/img/default-avatar.svg' %}" data-me-id="{{ user.profile_student.id }}">
         {% for person in room.active_attempts %}
             <div class="recipient">
+                <span class="recipient-number">{{ forloop.counter }}</span>
                 <img class="recipient-avatar" src="{% static 'quizzes/img/default-avatar.svg' %}" alt="">
                 <p class="recipient-name">{{ person.student.user.full_name }}{% if person.student.user == user %} (ви){% endif %}</p>
                 <div class="recipient-status">

@@ -8,7 +8,12 @@
     <link rel="stylesheet" href="{% static 'quizzes/css/mentor/lobby/mobile.css' %}">
 {% endblock %}
 
-{% block panel_title %}Панель ментора{% endblock %}
+{% block panel_title %}Учасники · <span class="panel-count">{{ room.active_attempts|length }}</span>{% endblock %}
+
+{% block info_title %}
+    <h2 class="main-info-text desktop-info-title">Усе готово до початку</h2>
+    <h2 class="main-info-text mobile-info-title">{{ room.quiz.title }}</h2>
+{% endblock %}
 
 {% block content %}
     {% include 'quizzes/includes/modals/qr_modal.html' %}

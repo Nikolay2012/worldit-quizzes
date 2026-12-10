@@ -32,6 +32,11 @@
     color: var(--quiz-text-meta);
 }
 
+.participants-box .participants-head,
+.participants-list .recipient-number{
+    display: none;
+}
+
 .participants-box .participants-list{
     flex: 1;
     min-height: 0;

@@ -39,7 +39,7 @@
                 <span class="info-title">{{ room.quiz.course.name|default:"Програмування" }}</span>
 
                 <div class="info-text">
-                    <h2 class="main-info-text">Усе готово до початку</h2>
+                    {% block info_title %}<h2 class="main-info-text">Усе готово до початку</h2>{% endblock %}
                     <p class="info-meta">{{ room.quiz.questions.count }} запитань · {{ room.quiz.duration_display }} · Проведення з ментором</p>
                 </div>
 
