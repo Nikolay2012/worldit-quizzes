@@ -25,31 +25,6 @@
         font-size: 11px;
     }
 
-    .question-card .answers:not(.many) .answer::after{
-        content: "";
-        position: absolute;
-        top: 33px;
-        right: 24px;
-        width: 16px;
-        height: 16px;
-        box-sizing: border-box;
-        border: 1.5px solid var(--answer-accent, rgba(13, 19, 63, 1));
-        border-radius: 4px;
-        background-color: rgba(255, 255, 255, 1);
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        font-size: 11px;
-        font-weight: 700;
-        line-height: 1;
-        color: rgba(255, 255, 255, 1);
-    }
-
-    .question-card .answers:not(.many) .answer.chosen::after{
-        content: "✓";
-        background-color: var(--answer-accent, rgba(13, 19, 63, 1));
-    }
-
     .question-card .question-footer{
         position: sticky;
         bottom: 24px;

@@ -11,7 +11,7 @@
 
     <form class="text-answer-form">
         <input class="text-answer-input" type="text" name="text" placeholder="Введіть відповідь"
-               autocomplete="off" maxlength="255"
+               autocomplete="off" maxlength="255" autocorrect="off" autocapitalize="off" spellcheck="false"
                value="{{ my_answer.text_answer|default:'' }}"
                {% if my_answer or room.time_left == 0 %}disabled{% endif %}>
         <button class="text-answer-button" type="submit"
