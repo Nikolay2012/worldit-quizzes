@@ -4,7 +4,12 @@ const panelSub = document.querySelector(".panel-sub")
 const questionHint = document.querySelector(".question-card .info-meta")
 
 nextButton.addEventListener("click", () => {
-    roomSocket.send(JSON.stringify({ action: "next_question" }))
+    if (statsState === "final") {
+        roomSocket.send(JSON.stringify({ action: "next_question" }))
+        return
+    }
+
+    roomSocket.send(JSON.stringify({ action: "stop_question" }))
 })
 
 finishButton.addEventListener("click", () => {

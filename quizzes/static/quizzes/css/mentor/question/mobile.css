@@ -292,6 +292,16 @@
         order: 1;
         margin: 32px 0 0;
     }
+
+    .question-card .stats-link{
+        display: flex;
+        align-items: center;
+        min-height: 48px;
+        margin: auto -16px -16px;
+        padding: 0 16px;
+        font-size: 16px;
+        line-height: 20px;
+    }
 }
 
 @media (max-width: 359px){

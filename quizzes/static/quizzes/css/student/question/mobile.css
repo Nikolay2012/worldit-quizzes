@@ -3,10 +3,37 @@
 }
 
 @media (max-width: 750px){
+    body{
+        height: 100dvh;
+        overflow: hidden;
+    }
+
+    main{
+        height: 100%;
+        min-height: 0;
+        padding-top: 68px;
+        overflow: hidden;
+    }
+
     .mobile-bar{
-        position: sticky;
-        top: 76px;
-        z-index: 1;
+        margin-bottom: 16px;
+    }
+
+    .lobby{
+        flex: 1 1 auto;
+        min-height: 0;
+    }
+
+    .question-card{
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+    }
+
+    .lobby.show-panel .question-panel{
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
     }
 
     .question-card:has(.text-answer-input:focus) .info-title,
@@ -46,17 +73,11 @@
 
     .question-card .question-footer{
         position: sticky;
-        bottom: 24px;
+        bottom: -16px;
         z-index: 1;
-        margin: auto -17px -17px;
-        padding-bottom: 16px;
-        border: 1px solid var(--quiz-card-border);
-        border-top: none;
-        border-radius: 0 0 8px 8px;
+        margin: auto -16px -16px;
+        padding: 16px 0;
         background-color: var(--quiz-card);
-        box-shadow:
-            0 8px 0 8px var(--quiz-card),
-            0 24px 0 8px var(--bg-muted);
         flex-direction: column-reverse;
         justify-content: flex-start;
         align-items: stretch;

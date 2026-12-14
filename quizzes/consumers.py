@@ -106,7 +106,7 @@ class RoomConsumer(AsyncWebsocketConsumer):
             elif result == "finished":
                 await self.channel_layer.group_send(self.group_name, {"type": "quiz_finished"})
 
-        elif action in ["pause", "add_time"]:
+        elif action in ["pause", "add_time", "stop_question"]:
             result = await self.change_time(action)
 
             if result is None:
@@ -360,6 +360,11 @@ class RoomConsumer(AsyncWebsocketConsumer):
 
             time_limit = room.current_question.time_limit
             room.question_started_at = end_moment - timedelta(seconds = time_limit - new_left)
+
+        elif action == "stop_question":
+            time_limit = room.current_question.time_limit
+            room.question_started_at = now - timedelta(seconds = time_limit)
+            room.question_paused_at = None
 
         room.save()
 

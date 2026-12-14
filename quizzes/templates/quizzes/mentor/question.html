@@ -108,7 +108,7 @@
                 <img src="{% static 'quizzes/img/question/plus.svg' %}" alt="">
                 15
             </button>
-            <button class="button fill-btn primary-btn next-btn" type="button">Наступне запитання</button>
+            <button class="button fill-btn primary-btn next-btn" type="button">{% if room.question_finished %}Наступне запитання{% else %}Завершити запитання{% endif %}</button>
         </div>
 
         <button class="button outline-btn show-answers-btn" type="button">

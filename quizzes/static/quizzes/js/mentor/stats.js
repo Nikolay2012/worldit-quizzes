@@ -486,6 +486,7 @@ async function showStats() {
     openStatsCard()
     statsPanel.classList.add("stats-mode")
     statsPageTitle.textContent = "Статистика запитання"
+    nextButton.textContent = "Наступне запитання"
 
     renderStats(stats)
     paintRating(stats.students)
@@ -497,6 +498,7 @@ function hideStats() {
     closeStatsCard()
     statsPanel.classList.remove("stats-mode")
     statsPageTitle.textContent = quizTitle
+    nextButton.textContent = "Завершити запитання"
 
     document.querySelectorAll(".rating-status").forEach((status) => {
         status.classList.remove("correct", "wrong", "none")

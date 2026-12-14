@@ -11,6 +11,12 @@ function scrollPageToTop() {
     document.body.scrollTop = 0
     document.documentElement.scrollTop = 0
 
+    const card = document.querySelector(".question-card")
+
+    if (card) {
+        card.scrollTop = 0
+    }
+
     const cover = document.getElementById("modalCover")
 
     if (cover) {
@@ -25,8 +31,8 @@ function scrollPageToTopAfterModal() {
 }
 
 
-function showMobilePanel() {
-    mobileLobby.classList.add("show-panel")
+function toggleMobilePanel() {
+    mobileLobby.classList.toggle("show-panel")
     scrollPageToTop()
 }
 
@@ -37,7 +43,7 @@ function hideMobilePanel() {
 }
 
 
-mobilePanelButton.addEventListener("click", showMobilePanel)
+mobilePanelButton.addEventListener("click", toggleMobilePanel)
 mobilePanelBack.addEventListener("click", hideMobilePanel)
 
 document.addEventListener("question:changed", () => {

@@ -73,9 +73,7 @@
         border: 1px solid var(--quiz-card-border);
         border-radius: 8px;
         background-color: var(--quiz-card);
-        box-shadow:
-            0 -8px 0 8px var(--quiz-card),
-            0 8px 0 8px var(--quiz-card);
+        box-shadow: 0 0 0 8px var(--quiz-card);
     }
 
     .question-panel{
