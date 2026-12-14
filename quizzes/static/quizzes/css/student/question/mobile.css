@@ -3,6 +3,25 @@
 }
 
 @media (max-width: 750px){
+    .mobile-bar{
+        position: sticky;
+        top: 76px;
+        z-index: 1;
+    }
+
+    .question-card:has(.text-answer-input:focus) .info-title,
+    .question-card:has(.text-answer-input:focus) .question-progress,
+    .question-card:has(.text-answer-input:focus) .info-meta,
+    .question-card:has(.text-answer-input:focus) .text-answer-hint,
+    .question-card:has(.text-answer-input:focus) .question-footer{
+        display: none;
+    }
+
+    .question-card:has(.text-answer-input:focus) .main-info-text{
+        font-size: 20px;
+        line-height: 26px;
+    }
+
     .question-panel .result-box{
         margin-top: auto;
     }
@@ -84,6 +103,7 @@
     .text-answer-input{
         height: 40px;
         padding: 0 12px;
+        font-size: 16px;
     }
 
     .text-answer-button{
