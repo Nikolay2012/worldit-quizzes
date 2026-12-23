@@ -114,6 +114,114 @@ function sortRating(animate) {
     }, RATING_MOVE_TIME)
 }
 
+function buildRatingRow(participant, sampleRow) {
+    const row = document.createElement("div")
+    row.classList.add("rating-row")
+    row.dataset.studentId = participant.id
+
+    const number = document.createElement("span")
+    number.classList.add("rating-number")
+    row.appendChild(number)
+
+    const user = document.createElement("div")
+    user.classList.add("rating-user")
+
+    const avatar = document.createElement("img")
+    avatar.classList.add("rating-avatar")
+    avatar.alt = ""
+
+    if (sampleRow) {
+        avatar.src = sampleRow.querySelector(".rating-avatar").src
+    } else {
+        avatar.src = lobby.dataset.avatarUrl
+    }
+
+    user.appendChild(avatar)
+
+    const info = document.createElement("div")
+    info.classList.add("rating-info")
+
+    const name = document.createElement("span")
+    name.classList.add("rating-name")
+    name.textContent = participant.name
+    info.appendChild(name)
+
+    const status = document.createElement("span")
+    status.classList.add("rating-status")
+
+    let defaultText = "Обирає"
+
+    if (sampleRow) {
+        defaultText = sampleRow.querySelector(".rating-status").dataset.defaultText
+    }
+
+    status.dataset.defaultText = defaultText
+    status.textContent = defaultText
+    info.appendChild(status)
+
+    user.appendChild(info)
+    row.appendChild(user)
+
+    const showScores = sampleRow && sampleRow.querySelector(".rating-points")
+
+    if (showScores) {
+        const accuracy = document.createElement("span")
+        accuracy.classList.add("rating-cell", "rating-accuracy")
+        accuracy.textContent = "0%"
+        row.appendChild(accuracy)
+
+        const points = document.createElement("span")
+        points.classList.add("rating-cell", "rating-points")
+        points.textContent = "0"
+        row.appendChild(points)
+    }
+
+    return row
+}
+
+function updateParticipants(participants) {
+    const list = document.querySelector(".rating-list")
+
+    if (!list) {
+        return
+    }
+
+    const sampleRow = list.querySelector(".rating-row")
+    let added = false
+
+    participants.forEach((participant) => {
+        const exists = list.querySelector(`.rating-row[data-student-id="${participant.id}"]`)
+
+        if (exists) {
+            return
+        }
+
+        list.appendChild(buildRatingRow(participant, sampleRow))
+        added = true
+    })
+
+    if (!added) {
+        return
+    }
+
+    sortRating(false)
+
+    const count = document.querySelector(".answered-count")
+    const answered = parseInt(count.textContent) || 0
+    const total = list.querySelectorAll(".rating-row").length
+
+    count.textContent = `${answered} / ${total}`
+
+    const fill = document.querySelector(".progress-fill")
+    fill.style.width = `${answered / total * 100}%`
+
+    const panelCount = document.querySelector(".panel-count")
+
+    if (panelCount) {
+        panelCount.textContent = total
+    }
+}
+
 function buildAnswerCard(answer, index, isMany) {
     const card = document.createElement("div")
     card.classList.add("answer")
@@ -182,6 +290,10 @@ function renderQuestion(data) {
 
 roomSocket.addEventListener("message", (event) => {
     const data = JSON.parse(event.data)
+
+    if (data.action == "participants") {
+        updateParticipants(data.participants)
+    }
 
     if (data.action == "answered") {
         markAnswered(data)

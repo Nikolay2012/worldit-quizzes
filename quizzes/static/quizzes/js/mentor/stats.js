@@ -518,6 +518,18 @@ statsBackButton.addEventListener("click", () => {
 roomSocket.addEventListener("message", (event) => {
     const data = JSON.parse(event.data)
 
+    if (data.action === "participants") {
+        if (statsState !== "none") {
+            loadStats().then((stats) => {
+                if (stats !== null && statsState === "final") {
+                    paintRating(stats.students)
+                }
+            })
+        }
+
+        return
+    }
+
     if (data.action !== "answered") {
         return
     }

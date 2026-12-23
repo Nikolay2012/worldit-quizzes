@@ -6,7 +6,7 @@ from django.contrib.auth.decorators import login_required
 
 from WorldIT.decorators import required_type
 from ..models import QuizSession, QuizAttempt, AttemptAnswer
-from ..services import join_room, shuffle_answers, get_student_result, get_questions_list, get_student_summary
+from ..services import join_room, shuffle_answers, get_student_result, get_questions_list, get_student_summary, get_room_page, get_room_state, get_student_page, student_waits_next
 
 
 student_only = [
@@ -25,7 +25,7 @@ class JoinRoomView(View):
         if not room:
             return redirect("debug_main")
 
-        return redirect("student_lobby", room_id=room.id)
+        return redirect(get_student_page(room, student), room_id = room.id)
 
 @method_decorator(student_only, name="dispatch")
 class JoinPageView(TemplateView):
@@ -41,7 +41,7 @@ class JoinPageView(TemplateView):
             room = join_room(code, student)
 
         if room:
-            return redirect("student_lobby", room_id = room.id)
+            return redirect(get_student_page(room, student), room_id = room.id)
 
         context = self.get_context_data(**kwargs)
         context["code"] = code
@@ -53,6 +53,7 @@ class JoinPageView(TemplateView):
 @method_decorator(student_only, name="dispatch")
 class StudentLobbyView(TemplateView):
     template_name = "quizzes/student/lobby.html"
+    page_name = "student_lobby"
 
     def get(self, request: HttpRequest, room_id: int, *args, **kwargs):
         self.room = get_object_or_404(QuizSession, id=room_id)
@@ -65,15 +66,23 @@ class StudentLobbyView(TemplateView):
         if not is_member:
             return redirect("debug_main")
 
+        # Кімната вже в іншому стані — ведемо учня на потрібну сторінку
+        page = get_student_page(self.room, request.user.profile_student)
+
+        if page != self.page_name:
+            return redirect(page, room_id = room_id)
+
         return super().get(request, room_id=room_id, *args, **kwargs)
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context["room"] = self.room
+        context["waits_next"] = student_waits_next(self.room, self.request.user.profile_student)
         return context
 
 class StudentQuestionView(StudentLobbyView):
     template_name = "quizzes/student/question.html"
+    page_name = "student_question"
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -120,6 +129,21 @@ class StudentQuestionView(StudentLobbyView):
 
 class StudentFinishView(StudentLobbyView):
     template_name = "quizzes/student/finish.html"
+    page_name = "student_finish"
+
+
+@method_decorator(student_only, name="dispatch")
+class StudentRoomStateView(View):
+    def get(self, request: HttpRequest, room_id: int):
+        room = get_object_or_404(QuizSession, id = room_id)
+        student = request.user.profile_student
+
+        is_member = QuizAttempt.objects.filter(session = room, student = student).exists()
+
+        if not is_member:
+            return JsonResponse({"error": "Немає доступу"}, status = 403)
+
+        return JsonResponse(get_room_state(room, "student", student))
 
 def can_see_results(room, student):
     is_member = QuizAttempt.objects.filter(session = room, student = student).exists()

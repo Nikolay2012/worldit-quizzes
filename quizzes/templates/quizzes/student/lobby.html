@@ -9,6 +9,8 @@
 
 {% block panel_title %}Панель учня{% endblock %}
 
+{% block lobby_data %} data-question-url="{% url 'student_question' room.id %}" data-finish-url="{% url 'student_finish' room.id %}"{% endblock %}
+
 {% block lobby_left %}
     <div class="student-wait">
         <div class="student-wait-badge">
@@ -20,8 +22,13 @@
         <img class="student-wait-robot" src="{% static 'quizzes/img/lobby/robot.svg' %}" alt="">
 
         <div class="student-wait-text">
-            <p>Дочекайтесь поки ментор</p>
-            <p>розпочне вікторину</p>
+            {% if waits_next %}
+                <p>Вікторина вже йде, дочекайтесь</p>
+                <p>наступного запитання</p>
+            {% else %}
+                <p>Дочекайтесь поки ментор</p>
+                <p>розпочне вікторину</p>
+            {% endif %}
         </div>
 
         <div class="student-wait-joined">
@@ -29,7 +36,11 @@
             <span class="student-wait-joined-text">Ви приєдналися до вікторини</span>
         </div>
 
-        <p class="student-wait-hint">Вікторина розпочнеться автоматично</p>
+        {% if waits_next %}
+            <p class="student-wait-hint">Наступне запитання відкриється автоматично</p>
+        {% else %}
+            <p class="student-wait-hint">Вікторина розпочнеться автоматично</p>
+        {% endif %}
     </div>
 {% endblock %}
 

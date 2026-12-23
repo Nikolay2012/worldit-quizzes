@@ -56,6 +56,10 @@ def get_sidebar(context):
             quiz_pages = ["student_lobby", "student_question", "student_finish"]
             list_menu.append(create_item(url_name, "Вікторини", "student_join_page", "quizzes", sub_links = quiz_pages))
 
+        if "mentor" in user.account_types or "admin" in user.account_types:
+            mentor_quiz_pages = ["mentor_quiz_create", "mentor_quiz_edit", "mentor_quiz_questions", "mentor_question_edit", "mentor_lobby", "mentor_question", "mentor_finish"]
+            list_menu.append(create_item(url_name, "Вікторини", "mentor_quiz_list", "quizzes", sub_links = mentor_quiz_pages))
+
         return list_menu
     elif user and not user.is_authenticated:
         return create_item(url_name, "Увійти", "login", "login"),
@@ -75,6 +79,15 @@ def get_header_links(context):
 
         if url_name == "student_join_page":
             return [("Вікторини", None)]
+
+        if url_name == "mentor_quiz_list":
+            return [("Вікторини", None)]
+
+        if url_name in ["mentor_quiz_create", "mentor_quiz_edit"]:
+            return [("Вікторини", "mentor_quiz_list"), ("Створення вікторини", None)]
+
+        if url_name in ["mentor_quiz_questions", "mentor_question_edit"]:
+            return [("Вікторини", "mentor_quiz_list"), ("Редактор запитань", None)]
         
         # Приклад роботи тегу: if url_name == "dashboard": return ["Дашборд"]
     return []

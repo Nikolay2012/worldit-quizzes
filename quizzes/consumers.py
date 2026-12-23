@@ -313,6 +313,12 @@ class RoomConsumer(AsyncWebsocketConsumer):
         answered = AttemptAnswer.objects.filter(attempt__session = room, question = question).count()
         total = room.active_attempts.count()
 
+        # Усі відповіли — зупиняємо час питання, щоб воно вважалося завершеним
+        if answered >= total:
+            room.question_started_at = timezone.now() - timedelta(seconds = question.time_limit)
+            room.question_paused_at = None
+            room.save()
+
         correct_text = question.correct_text
 
         return {

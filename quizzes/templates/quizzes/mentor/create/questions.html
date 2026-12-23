@@ -1,0 +1,184 @@
+{% extends 'base_cabinet.html' %}
+{% load static %}
+
+{% block title %}Додати запитання{% endblock %}
+
+{% block links %}
+    {{ block.super }}
+
+    <link rel="stylesheet" href="{% static 'quizzes/css/quizzes.css' %}">
+    <link rel="stylesheet" href="{% static 'quizzes/css/mentor/create/questions.css' %}">
+{% endblock %}
+
+{% block main %}
+    <div class="page-title">
+        <h2>Додати запитання</h2>
+    </div>
+
+    <form class="qe" method="post" novalidate data-max-answers="{{ max_answers }}" data-url="{% if question %}{% url 'mentor_question_edit' quiz.id question.id %}{% else %}{% url 'mentor_quiz_questions' quiz.id %}{% endif %}">
+        {% csrf_token %}
+
+        <div class="qe-head">
+            <div class="qe-head-row">
+                <p class="qe-title" id="question-number">Запитання {{ number }}</p>
+                <p class="qe-badge" id="quiz-status">{{ quiz.get_status_display }}</p>
+            </div>
+
+            <p class="qe-hint qe-head-hint" data-choice="Оберіть тип, додайте запитання та позначте правильну відповідь." data-input="Додайте правильну відповідь і перевірте відображення для учня.">Оберіть тип, додайте запитання та позначте правильну відповідь.</p>
+        </div>
+
+        <div class="qe-divider"></div>
+
+        <div class="qe-columns">
+            <div class="qe-fields">
+                <div class="qe-field">
+                    <p class="qe-label">Запитання *</p>
+                    <div class="qe-box">
+                        {{ form.text }}
+                    </div>
+
+                    <p class="qe-field-error" data-error="text"></p>
+                </div>
+
+                <div class="qe-field">
+                    <div class="qe-box">
+                        {{ form.type }}
+                        <img class="qe-select-icon" src="{% static 'quizzes/img/create/chevron-down.svg' %}" alt="">
+                    </div>
+                </div>
+
+                <div class="qe-field">
+                    <div class="qe-box">
+                        {{ form.time_limit }}
+                        <img class="qe-select-icon" src="{% static 'quizzes/img/create/chevron-down.svg' %}" alt="">
+                    </div>
+                </div>
+
+                <div class="qe-choice-block">
+                    <div class="qe-section">
+                        <p class="qe-title">Варіанти відповідей</p>
+                        <p class="qe-hint qe-choice-hint" data-one="Оберіть правильну відповідь. Максимум — {{ max_answers }} варіанти." data-many="Позначте всі правильні відповіді. Максимум — {{ max_answers }} варіанти.">Оберіть правильну відповідь. Максимум — {{ max_answers }} варіанти.</p>
+                    </div>
+
+                    <div class="qe-answers" id="answers-list">
+                        {% for answer in answers %}
+                            <div class="qe-answer">
+                                <div class="qe-box">
+                                    <input class="qe-answer-mark {% if form.type.value == "many_answers" %}many{% endif %}" type="{% if form.type.value == "many_answers" %}checkbox{% else %}radio{% endif %}" name="answer_correct" value="{{ forloop.counter0 }}" {% if answer.is_correct %}checked{% endif %}>
+                                    <p class="qe-answer-letter"></p>
+                                    <input class="qe-input qe-choice-input {% if answer.is_correct %}correct{% endif %}" type="text" name="answer_text" value="{{ answer.text }}" placeholder="Варіант відповіді" autocomplete="off">
+                                </div>
+                                <button class="button outline-btn qe-answer-remove" type="button">
+                                    <img src="{% static 'quizzes/img/questions/trash.svg' %}" alt="">
+                                </button>
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    <button class="button outline-btn qe-add-btn" id="add-answer" type="button">+ Додати відповідь</button>
+                </div>
+
+                <div class="qe-input-block">
+                    <div class="qe-answers">
+                        <div class="qe-field">
+                            <p class="qe-label">Правильна відповідь *</p>
+                            <div class="qe-box">
+                                <input class="qe-input correct" id="correct-text" type="text" name="correct_text" value="{{ correct_text }}" placeholder="Введіть слово або вираз" autocomplete="off">
+                            </div>
+                        </div>
+
+                        <div class="qe-field">
+                            <p class="qe-label">Допустимий варіант</p>
+                            <div class="qe-answers" id="alternatives-list">
+                                {% for alternative in alternatives %}
+                                    <div class="qe-answer">
+                                        <div class="qe-box">
+                                            <input class="qe-input" type="text" name="alternative_text" value="{{ alternative }}" placeholder="Інший варіант написання" autocomplete="off">
+                                        </div>
+                                        <button class="button outline-btn qe-answer-remove" type="button">
+                                            <img src="{% static 'quizzes/img/questions/trash.svg' %}" alt="">
+                                        </button>
+                                    </div>
+                                {% empty %}
+                                    <div class="qe-answer">
+                                        <div class="qe-box">
+                                            <input class="qe-input" type="text" name="alternative_text" value="" placeholder="Інший варіант написання" autocomplete="off">
+                                        </div>
+                                        <button class="button outline-btn qe-answer-remove" type="button">
+                                            <img src="{% static 'quizzes/img/questions/trash.svg' %}" alt="">
+                                        </button>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="button outline-btn qe-add-btn" id="add-alternative" type="button">+ Додати варіант</button>
+                </div>
+
+                <p class="qe-field-error" data-error="answers"></p>
+                <p class="qe-field-error" data-error="form"></p>
+            </div>
+
+            <div class="qe-preview qe-input-block">
+                <p class="qe-title">Відображення в учня</p>
+                <p class="qe-hint">Учень складає відповідь із запропонованих символів.</p>
+                <div class="qe-letters" id="preview-letters"></div>
+            </div>
+        </div>
+
+        <div class="qe-actions">
+            <p class="qe-save-status" id="save-status"></p>
+
+            {% if previous_question %}
+                <a class="button outline-btn qe-action-btn" href="{% url 'mentor_question_edit' quiz.id previous_question.id %}">
+            {% else %}
+                <a class="button outline-btn qe-action-btn" href="{% url 'mentor_quiz_edit' quiz.id %}">
+            {% endif %}
+                <img src="{% static 'quizzes/img/questions/arrow-left.svg' %}" alt="">
+                <p>Назад</p>
+            </a>
+
+            <button class="button outline-btn qe-action-btn" type="submit" name="action" value="draft">
+                <img src="{% static 'quizzes/img/create/file-edit.svg' %}" alt="">
+                <p>Зберегти чернетку</p>
+            </button>
+
+            <button class="button outline-btn qe-action-btn" type="submit" name="action" value="next">
+                <p>Наступне запитання</p>
+                <img src="{% static 'quizzes/img/questions/arrow-right.svg' %}" alt="">
+            </button>
+
+            <button class="button fill-btn qe-primary-btn qe-action-btn" type="submit" name="action" value="finish">Створити вікторину</button>
+        </div>
+    </form>
+
+    <template id="answer-template">
+        <div class="qe-answer">
+            <div class="qe-box">
+                <input class="qe-answer-mark" type="radio" name="answer_correct" value="0">
+                <p class="qe-answer-letter"></p>
+                <input class="qe-input qe-choice-input" type="text" name="answer_text" value="" placeholder="Варіант відповіді" autocomplete="off">
+            </div>
+            <button class="button outline-btn qe-answer-remove" type="button">
+                <img src="{% static 'quizzes/img/questions/trash.svg' %}" alt="">
+            </button>
+        </div>
+    </template>
+
+    <template id="alternative-template">
+        <div class="qe-answer">
+            <div class="qe-box">
+                <input class="qe-input" type="text" name="alternative_text" value="" placeholder="Інший варіант написання" autocomplete="off">
+            </div>
+            <button class="button outline-btn qe-answer-remove" type="button">
+                <img src="{% static 'quizzes/img/questions/trash.svg' %}" alt="">
+            </button>
+        </div>
+    </template>
+{% endblock %}
+
+{% block scripts %}
+    {{ block.super }}
+    <script src="{% static 'quizzes/js/mentor/create/questions.js' %}"></script>
+{% endblock %}

@@ -23,7 +23,7 @@
         <span class="wait-title">Кімната очікування</span>
     </div>
 
-    <div class="lobby" data-room-id="{{ room.id }}">
+    <div class="lobby" data-room-id="{{ room.id }}"{% block lobby_data %}{% endblock %}>
         <div class="mobile-bar">
             <div class="mobile-status">
                 <span class="mobile-status-text">Кімната очікування</span>

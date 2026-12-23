@@ -1,0 +1,199 @@
+{% extends 'base_cabinet.html' %}
+{% load static %}
+
+{% block title %}Створення вікторини{% endblock %}
+
+{% block links %}
+    {{ block.super }}
+
+    <link rel="stylesheet" href="{% static 'quizzes/css/quizzes.css' %}">
+    <link rel="stylesheet" href="{% static 'quizzes/css/mentor/list/quizzes.css' %}">
+    <link rel="stylesheet" href="{% static 'quizzes/css/mentor/create/basic.css' %}">
+{% endblock %}
+
+{% block main %}
+    <div class="page-title">
+        <h2>Створення вікторини</h2>
+    </div>
+
+    <form class="quiz-create" method="post" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+
+        <div class="quiz-steps">
+            <div class="quiz-step active">
+                <span class="quiz-step-number">1</span>
+                <span class="quiz-step-name">Основна інформація</span>
+            </div>
+
+            <span class="quiz-step-line"></span>
+
+            <div class="quiz-step">
+                <span class="quiz-step-number">2</span>
+                <span class="quiz-step-name">Запитання</span>
+            </div>
+        </div>
+
+        <div class="quiz-divider"></div>
+
+        <div class="quiz-section-head">
+            <div class="quiz-section-row">
+                <h3 class="quiz-section-title">Основна інформація</h3>
+                <span class="quiz-status-badge">{% if quiz %}{{ quiz.get_status_display }}{% else %}Чернетка{% endif %}</span>
+            </div>
+
+            <p class="quiz-section-hint">Додайте назву та коротко опишіть, що перевірятиме вікторина.</p>
+        </div>
+
+        <div class="quiz-columns">
+        <div class="quiz-fields">
+            <div class="quiz-field">
+                <div class="quiz-field-box {% if form.title.errors %}has-error{% endif %}">
+                    {{ form.title }}
+                    <label class="quiz-field-label" for="{{ form.title.id_for_label }}">Назва вікторини <span class="quiz-required">*</span></label>
+                </div>
+
+                {% for error in form.title.errors %}
+                    <p class="quiz-field-error">{{ error }}</p>
+                {% endfor %}
+            </div>
+
+            <div class="quiz-field">
+                <div class="quiz-field-box quiz-select-box {% if form.preview_question.errors %}has-error{% endif %}">
+                    {{ form.preview_question }}
+                    <label class="quiz-field-label" for="{{ form.preview_question.id_for_label }}">Відповіді на картці</label>
+                    <img class="quiz-select-icon" src="{% static 'quizzes/img/create/chevron-down.svg' %}" alt="">
+                </div>
+
+                {% for error in form.preview_question.errors %}
+                    <p class="quiz-field-error">{{ error }}</p>
+                {% endfor %}
+            </div>
+
+            <div class="quiz-field">
+                <div class="quiz-field-box quiz-select-box {% if form.course.errors %}has-error{% endif %}">
+                    {{ form.course }}
+                    <label class="quiz-field-label" for="{{ form.course.id_for_label }}">Категорія <span class="quiz-required">*</span></label>
+                    <img class="quiz-select-icon" src="{% static 'quizzes/img/create/chevron-down.svg' %}" alt="">
+                </div>
+
+                {% for error in form.course.errors %}
+                    <p class="quiz-field-error">{{ error }}</p>
+                {% endfor %}
+            </div>
+
+            <div class="quiz-field">
+                {{ form.description }}
+
+                {% for error in form.description.errors %}
+                    <p class="quiz-field-error">{{ error }}</p>
+                {% endfor %}
+            </div>
+
+            <div class="quiz-cover">
+                <p class="quiz-cover-title">Обкладинка</p>
+
+                <label class="quiz-cover-zone {% if quiz.image %}has-image{% endif %}" for="{{ form.image.id_for_label }}">
+                    {{ form.image }}
+
+                    <img class="quiz-cover-preview" src="{% if quiz.image %}{{ quiz.image.url }}{% endif %}" alt="">
+
+                    <div class="quiz-cover-empty">
+                        <img class="quiz-cover-icon" src="{% static 'quizzes/img/create/image.svg' %}" alt="">
+                        <p class="quiz-cover-text">Додайте обкладинку</p>
+                        <p class="quiz-cover-hint">Перетягніть зображення або оберіть файл</p>
+                    </div>
+                </label>
+
+                {% for error in form.image.errors %}
+                    <p class="quiz-field-error">{{ error }}</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="quiz-preview">
+            <div class="quiz-item color-{{ card_number }}">
+                <div class="quiz-item-head">
+                    <div class="quiz-item-tile">
+                        <div class="quiz-item-dots">
+                            <div class="quiz-item-dot"></div>
+                            <div class="quiz-item-dot"></div>
+                            <div class="quiz-item-dot"></div>
+                        </div>
+
+                        <img class="quiz-item-image quiz-preview-image" src="{% if quiz.image %}{{ quiz.image.url }}{% endif %}" alt="">
+                        <p class="quiz-item-code quiz-preview-code">{% if quiz %}{{ quiz.preview_text|truncatechars:24 }}{% else %}Назва вікторини{% endif %}</p>
+                    </div>
+
+                    <p class="quiz-item-number">{{ card_number|stringformat:"02d" }}</p>
+                </div>
+
+                <div class="quiz-item-body">
+                    <div class="quiz-item-meta">
+                        {% if quiz.status == "published" %}
+                            <p class="quiz-item-badge published">Опублікована {{ quiz.updated_at|date:"d.m.Y" }}</p>
+                        {% elif quiz.status == "archived" %}
+                            <p class="quiz-item-badge">Архів</p>
+                        {% else %}
+                            <p class="quiz-item-badge">Чернетка</p>
+                        {% endif %}
+
+                        <p class="quiz-item-level quiz-preview-level">{% if quiz.course %}{{ quiz.course.name }}{% endif %}</p>
+                    </div>
+
+                    <p class="quiz-item-title quiz-preview-title">{% if form.title.value %}{{ form.title.value }}{% else %}Назва вікторини{% endif %}</p>
+                    <p class="quiz-item-desc quiz-preview-desc">{% if form.description.value %}{{ form.description.value }}{% else %}Опис ще не додано{% endif %}</p>
+                </div>
+
+                <div class="quiz-item-divider"></div>
+
+                <div class="quiz-item-stats">
+                    <div class="quiz-item-stat">
+                        <img src="{% static 'quizzes/img/list/book-open.svg' %}" alt="">
+                        <p>{% if quiz %}{{ quiz.questions.count }}{% else %}0{% endif %} запитань</p>
+                    </div>
+
+                    <div class="quiz-item-stat">
+                        <img src="{% static 'quizzes/img/list/clock.svg' %}" alt="">
+                        <p>{% if quiz %}{{ quiz.duration_display }}{% else %}0 с{% endif %}</p>
+                    </div>
+
+                    <div class="quiz-item-stat">
+                        <img src="{% static 'quizzes/img/list/users.svg' %}" alt="">
+                        <p>{% if quiz %}{{ quiz.attempts.count }}{% else %}0{% endif %} проходжень</p>
+                    </div>
+                </div>
+
+                <div class="quiz-item-actions">
+                    {% if quiz and quiz.status != "draft" %}
+                        <p class="button outline-btn quiz-item-open">Відкрити</p>
+                    {% else %}
+                        <p class="button fill-btn quiz-item-open primary">Продовжити створення</p>
+                    {% endif %}
+
+                    <div class="quiz-item-menu">
+                        <p class="button outline-btn quiz-item-more">
+                            <img src="{% static 'quizzes/img/list/dots-vertical.svg' %}" alt="">
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+
+        <div class="quiz-actions">
+            <a class="button outline-btn quiz-action-btn" href="{% url 'mentor_quiz_list' %}">Скасувати</a>
+            
+            <button class="button outline-btn quiz-action-btn" type="submit" name="action" value="draft">
+                <img src="{% static 'quizzes/img/create/file-edit.svg' %}" alt="">
+                <span>Зберегти чернетку</span>
+            </button>
+
+            <button class="button fill-btn primary-btn quiz-action-btn" type="submit" name="action" value="next">Додати запитання</button>
+        </div>
+    </form>
+{% endblock %}
+
+{% block scripts %}
+    {{ block.super }}
+    <script src="{% static 'quizzes/js/mentor/create/basic.js' %}"></script>
+{% endblock %}

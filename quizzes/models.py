@@ -8,7 +8,19 @@ from courses.models import Course
 
 
 class Quiz(models.Model):
+    STATUS_DRAFT = "draft"
+    STATUS_PUBLISHED = "published"
+    STATUS_ARCHIVED = "archived"
+    STATUS_CHOICES = (
+        (STATUS_DRAFT, "Чернетка"),
+        (STATUS_PUBLISHED, "Опублікований"),
+        (STATUS_ARCHIVED, "Архів"),
+    )
+
     title = models.CharField(max_length=255)
+    description = models.TextField(blank = True)
+    image = models.ImageField(upload_to = "quizzes/covers/", blank = True, null = True)
+    status = models.CharField(max_length = 20, choices = STATUS_CHOICES, default = STATUS_DRAFT)
     author = models.ForeignKey(
         to = CustomUser,
         on_delete = models.SET_NULL,
@@ -22,10 +34,30 @@ class Quiz(models.Model):
         blank = True,
         related_name = "quizzes",
     )
+    preview_question = models.ForeignKey(
+        to = "Question",
+        on_delete = models.SET_NULL,
+        null = True,
+        blank = True,
+        related_name = "+",
+    )
     created_at = models.DateTimeField(auto_now_add = True)
+    updated_at = models.DateTimeField(auto_now = True)
 
     def __str__(self):
         return self.title
+
+    @property
+    def preview_text(self):
+        if self.preview_question_id is None:
+            return self.title
+
+        text = self.preview_question.preview_text
+
+        if not text:
+            return self.title
+
+        return text
 
     @property
     def duration_display(self):
@@ -86,6 +118,16 @@ class Question(models.Model):
             texts.append(answer.text)
 
         return ", ".join(texts)
+
+    @property
+    def preview_text(self):
+        texts = []
+
+        for answer in self.answers.all():
+            if answer.text:
+                texts.append(answer.text)
+
+        return " ".join(texts)
 
     
 

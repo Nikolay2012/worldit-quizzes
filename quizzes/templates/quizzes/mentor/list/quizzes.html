@@ -1,0 +1,77 @@
+{% extends 'base_cabinet.html' %}
+{% load static %}
+
+{% block title %}Вікторини{% endblock %}
+
+{% block links %}
+    {{ block.super }}
+
+    <link rel="stylesheet" href="{% static 'quizzes/css/quizzes.css' %}">
+    <link rel="stylesheet" href="{% static 'quizzes/css/mentor/list/quizzes.css' %}">
+{% endblock %}
+
+{% block main %}
+    <div class="page-title">
+        <h2>Вікторини</h2>
+
+        <a class="button outline-btn quiz-create-btn" href="{% url 'mentor_quiz_create' %}">
+            <img src="{% static 'quizzes/img/list/plus.svg' %}" alt="">
+            <p>Створити вікторину</p>
+        </a>
+    </div>
+
+    {% if quizzes %}
+        <div class="quiz-grid">
+            {% for quiz in quizzes %}
+                {% include 'quizzes/mentor/list/quiz_card.html' %}
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="quiz-empty">
+            <p class="quiz-empty-title">Вікторин ще немає</p>
+            <p class="quiz-empty-hint">Натисніть «Створити вікторину», щоб додати першу.</p>
+        </div>
+    {% endif %}
+
+    <div class="quiz-pagination">
+        <p class="quiz-pagination-summary">{{ total_count }} вікторин · {{ published_count }} опубліковані · {{ draft_count }} чернетки</p>
+
+        <div class="quiz-per-page">
+            <p class="quiz-per-page-label">Рядків на сторінці</p>
+
+            <div class="quiz-per-page-box">
+                <select class="quiz-per-page-select" name="per_page">
+                    {% for option in per_page_options %}
+                        <option value="{{ option }}" {% if option == per_page %}selected{% endif %}>{{ option }}</option>
+                    {% endfor %}
+                </select>
+                <img class="quiz-per-page-icon" src="{% static 'quizzes/img/list/chevrons-up-down.svg' %}" alt="">
+            </div>
+        </div>
+
+        <p class="quiz-page-info">Сторінка {{ page_obj.number }} з {{ paginator.num_pages }}</p>
+
+        <div class="quiz-page-buttons">
+            <a class="quiz-page-btn {% if not page_obj.has_previous %}disabled{% endif %}" href="?page=1&per_page={{ per_page }}">
+                <img src="{% static 'quizzes/img/list/double-arrow-left.svg' %}" alt="">
+            </a>
+
+            <a class="quiz-page-btn {% if not page_obj.has_previous %}disabled{% endif %}" href="{% if page_obj.has_previous %}?page={{ page_obj.previous_page_number }}&per_page={{ per_page }}{% else %}#{% endif %}">
+                <img src="{% static 'quizzes/img/list/caret-left.svg' %}" alt="">
+            </a>
+
+            <a class="quiz-page-btn {% if not page_obj.has_next %}disabled{% endif %}" href="{% if page_obj.has_next %}?page={{ page_obj.next_page_number }}&per_page={{ per_page }}{% else %}#{% endif %}">
+                <img src="{% static 'quizzes/img/list/caret-right.svg' %}" alt="">
+            </a>
+
+            <a class="quiz-page-btn {% if not page_obj.has_next %}disabled{% endif %}" href="?page={{ paginator.num_pages }}&per_page={{ per_page }}">
+                <img src="{% static 'quizzes/img/list/double-arrow-right.svg' %}" alt="">
+            </a>
+        </div>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+    {{ block.super }}
+    <script src="{% static 'quizzes/js/mentor/list/quizzes.js' %}"></script>
+{% endblock %}
