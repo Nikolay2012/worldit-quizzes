@@ -13,9 +13,14 @@
 {% block main %}
     <div class="page-title">
         <h2>Додати запитання</h2>
+
+        <button class="button fill-btn qe-create-btn" type="submit" form="question-form" name="action" value="create">
+            <img src="{% static 'quizzes/img/list/plus.svg' %}" alt="">
+            <p>Створити запитання</p>
+        </button>
     </div>
 
-    <form class="qe" method="post" novalidate data-max-answers="{{ max_answers }}" data-url="{% if question %}{% url 'mentor_question_edit' quiz.id question.id %}{% else %}{% url 'mentor_quiz_questions' quiz.id %}{% endif %}">
+    <form class="qe" id="question-form" method="post" novalidate data-max-answers="{{ max_answers }}" data-url="{% if question %}{% url 'mentor_question_edit' quiz.id question.id %}{% else %}{% url 'mentor_quiz_questions' quiz.id %}{% endif %}">
         {% csrf_token %}
 
         <div class="qe-head">
@@ -48,10 +53,19 @@
                 </div>
 
                 <div class="qe-field">
-                    <div class="qe-box">
+                    <div class="qe-box qe-time-select">
                         {{ form.time_limit }}
                         <img class="qe-select-icon" src="{% static 'quizzes/img/create/chevron-down.svg' %}" alt="">
                     </div>
+
+                    <div class="qe-box qe-time-custom">
+                        {{ form.custom_time }}
+                        <button class="qe-time-back" type="button">
+                            <img src="{% static 'quizzes/img/create/chevron-down.svg' %}" alt="">
+                        </button>
+                    </div>
+
+                    <p class="qe-field-error" data-error="custom_time"></p>
                 </div>
 
                 <div class="qe-choice-block">
@@ -120,10 +134,37 @@
                 <p class="qe-field-error" data-error="form"></p>
             </div>
 
-            <div class="qe-preview qe-input-block">
-                <p class="qe-title">Відображення в учня</p>
-                <p class="qe-hint">Учень складає відповідь із запропонованих символів.</p>
-                <div class="qe-letters" id="preview-letters"></div>
+            <div class="qe-side">
+                <div class="qe-field">
+                    <p class="qe-label">Зображення до запитання</p>
+
+                    <div class="qe-image-box">
+                        <label class="qe-image-zone {% if question.image %}has-image{% endif %}" for="{{ form.image.id_for_label }}">
+                            {{ form.image }}
+
+                            <img class="qe-image-preview" src="{% if question.image %}{{ question.image.url }}{% endif %}" alt="">
+
+                            <div class="qe-image-empty">
+                                <img class="qe-image-icon" src="{% static 'quizzes/img/create/image.svg' %}" alt="">
+                                <p class="qe-image-text">Додайте зображення</p>
+                                <p class="qe-image-hint">JPG або PNG, до 5 МБ</p>
+                            </div>
+                        </label>
+
+                        <button class="button outline-btn qe-image-remove" type="button">
+                            <img src="{% static 'quizzes/img/questions/trash.svg' %}" alt="">
+                        </button>
+                    </div>
+
+                    <input type="hidden" name="remove_image" id="remove-image" value="0">
+                    <p class="qe-field-error" data-error="image"></p>
+                </div>
+
+                <div class="qe-preview qe-input-block">
+                    <p class="qe-title">Відображення в учня</p>
+                    <p class="qe-hint">Учень складає відповідь із запропонованих символів.</p>
+                    <div class="qe-letters" id="preview-letters"></div>
+                </div>
             </div>
         </div>
 
@@ -139,14 +180,21 @@
                 <p>Назад</p>
             </a>
 
+            {% if next_question %}
+                <a class="button outline-btn qe-action-btn" href="{% url 'mentor_question_edit' quiz.id next_question.id %}">
+                    <p>Наступне запитання</p>
+                    <img src="{% static 'quizzes/img/questions/arrow-right.svg' %}" alt="">
+                </a>
+            {% else %}
+                <button class="button outline-btn qe-action-btn" type="button" disabled>
+                    <p>Наступне запитання</p>
+                    <img src="{% static 'quizzes/img/questions/arrow-right.svg' %}" alt="">
+                </button>
+            {% endif %}
+
             <button class="button outline-btn qe-action-btn" type="submit" name="action" value="draft">
                 <img src="{% static 'quizzes/img/create/file-edit.svg' %}" alt="">
                 <p>Зберегти чернетку</p>
-            </button>
-
-            <button class="button outline-btn qe-action-btn" type="submit" name="action" value="next">
-                <p>Наступне запитання</p>
-                <img src="{% static 'quizzes/img/questions/arrow-right.svg' %}" alt="">
             </button>
 
             <button class="button fill-btn qe-primary-btn qe-action-btn" type="submit" name="action" value="finish">Створити вікторину</button>

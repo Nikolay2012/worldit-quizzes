@@ -50,7 +50,6 @@ def validate_answers(data, question_type):
     for answer in answers:
         if answer["is_correct"]:
             correct_count += 1
-
     if question_type == Question.TYPE_ONE and correct_count != 1:
         return "Позначте одну правильну відповідь"
 

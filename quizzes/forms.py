@@ -11,6 +11,13 @@ TIME_LIMIT_CHOICES = [
     (90, "90 секунд на відповідь"),
 ]
 
+CUSTOM_TIME = "custom"
+MIN_CUSTOM_TIME = 5
+MAX_CUSTOM_TIME = 600
+
+QUESTION_IMAGE_EXTENSIONS = ["jpg", "jpeg", "png"]
+QUESTION_IMAGE_MAX_SIZE = 5 * 1024 * 1024
+
 QUESTION_TYPE_CHOICES = [
     (Question.TYPE_ONE, "Одна правильна відповідь"),
     (Question.TYPE_MANY, "Кілька правильних відповідей"),
@@ -104,16 +111,33 @@ class QuestionForm(forms.ModelForm):
         choices = QUESTION_TYPE_CHOICES,
         widget = forms.Select(attrs = {"class": "qe-select"}),
     )
-    time_limit = forms.TypedChoiceField(
-        choices = TIME_LIMIT_CHOICES,
-        coerce = int,
+    time_limit = forms.ChoiceField(
+        choices = TIME_LIMIT_CHOICES + [(CUSTOM_TIME, "Ввести час вручну")],
         initial = 30,
         widget = forms.Select(attrs = {"class": "qe-select"}),
+    )
+    custom_time = forms.IntegerField(
+        required = False,
+        error_messages = {"invalid": "Введіть ціле число секунд"},
+        widget = forms.NumberInput(attrs = {
+            "class": "qe-input qe-time-input",
+            "placeholder": "Кількість секунд",
+            "min": MIN_CUSTOM_TIME,
+            "max": MAX_CUSTOM_TIME,
+        }),
+    )
+    image = forms.ImageField(
+        required = False,
+        error_messages = {"invalid_image": "Файл не є зображенням"},
+        widget = forms.FileInput(attrs = {
+            "class": "qe-image-input",
+            "accept": ".jpg,.jpeg,.png",
+        }),
     )
 
     class Meta:
         model = Question
-        fields = ["text", "type", "time_limit"]
+        fields = ["text", "type", "time_limit", "image"]
         error_messages = {
             "text": {"required": "Введіть текст запитання"},
         }
@@ -132,7 +156,8 @@ class QuestionForm(forms.ModelForm):
         known_limits = [value for value, label in TIME_LIMIT_CHOICES]
 
         if self.instance.pk and current_limit not in known_limits:
-            self.fields["time_limit"].choices = TIME_LIMIT_CHOICES + [(current_limit, f"{current_limit} секунд на відповідь")]
+            self.initial["time_limit"] = CUSTOM_TIME
+            self.initial["custom_time"] = current_limit
 
     def clean_text(self):
         text = self.cleaned_data["text"].strip()
@@ -141,3 +166,52 @@ class QuestionForm(forms.ModelForm):
             raise forms.ValidationError("Введіть текст запитання")
 
         return text
+
+    def clean_image(self):
+        image = self.cleaned_data.get("image")
+
+        if "image" not in self.files:
+            return image
+
+        extension = image.name.rsplit(".", 1)[-1].lower()
+
+        if extension not in QUESTION_IMAGE_EXTENSIONS:
+            raise forms.ValidationError("Оберіть зображення у форматі JPG або PNG")
+
+        if image.size > QUESTION_IMAGE_MAX_SIZE:
+            raise forms.ValidationError("Розмір зображення — до 5 МБ")
+
+        return image
+
+    def clean(self):
+        cleaned_data = super().clean()
+        time_limit = cleaned_data.get("time_limit")
+
+        if self.data.get("remove_image") == "1" and "image" not in self.files:
+            cleaned_data["image"] = False
+
+        if time_limit is None:
+            return cleaned_data
+
+        if time_limit != CUSTOM_TIME:
+            cleaned_data["time_limit"] = int(time_limit)
+            return cleaned_data
+
+        del cleaned_data["time_limit"]
+
+        if "custom_time" in self.errors:
+            return cleaned_data
+
+        custom_time = cleaned_data.get("custom_time")
+
+        if custom_time is None:
+            self.add_error("custom_time", "Введіть час у секундах")
+            return cleaned_data
+
+        if custom_time < MIN_CUSTOM_TIME or custom_time > MAX_CUSTOM_TIME:
+            self.add_error("custom_time", f"Час має бути від {MIN_CUSTOM_TIME} до {MAX_CUSTOM_TIME} секунд")
+            return cleaned_data
+
+        cleaned_data["time_limit"] = custom_time
+
+        return cleaned_data

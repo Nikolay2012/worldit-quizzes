@@ -159,6 +159,8 @@ class QuestionEditView(TemplateView):
     def get_page_context(self, quiz, question, form, answers):
         questions = list(quiz.questions.all())
 
+        next_question = None
+
         if question is None:
             number = len(questions) + 1
             previous_question = questions[-1] if questions else None
@@ -166,6 +168,9 @@ class QuestionEditView(TemplateView):
             index = questions.index(question)
             number = index + 1
             previous_question = questions[index - 1] if index > 0 else None
+
+            if index + 1 < len(questions):
+                next_question = questions[index + 1]
 
         return self.get_context_data(
             quiz = quiz,
@@ -176,6 +181,7 @@ class QuestionEditView(TemplateView):
             alternatives = answers["alternatives"],
             number = number,
             previous_question = previous_question,
+            next_question = next_question,
             max_answers = MAX_ANSWERS,
         )
 
@@ -200,11 +206,14 @@ class QuestionEditView(TemplateView):
         question = self.get_question(quiz, question_id)
         action = request.POST.get("action")
 
-        form = QuestionForm(request.POST, instance = question)
+        form = QuestionForm(request.POST, request.FILES, instance = question)
         question_type = request.POST.get("type", Question.TYPE_ONE)
         answers_data = get_answers_from_post(request.POST, question_type)
 
         is_empty_new = question is None and not request.POST.get("text", "").strip()
+
+        if action == "create" and is_empty_new:
+            return JsonResponse({"success": True, "url": reverse("mentor_quiz_questions", args = [quiz.id])})
 
         if action == "finish" and is_empty_new:
             if not quiz.questions.exists():
@@ -238,7 +247,9 @@ class QuestionEditView(TemplateView):
         question.save()
         save_answers(question, answers_data)
 
-        if action == "next":
+        # if action == "next":
+        #     return JsonResponse({"success": True, "url": reverse("mentor_quiz_questions", args = [quiz.id])})
+        if action == "create":
             return JsonResponse({"success": True, "url": reverse("mentor_quiz_questions", args = [quiz.id])})
 
         if action == "finish":

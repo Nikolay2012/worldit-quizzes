@@ -177,6 +177,27 @@
                     </div>
                 </div>
             </div>
+
+            <div class="quiz-import">
+                <div class="quiz-import-box">
+                    <label class="quiz-import-zone" for="import-file">
+                        <input class="quiz-import-input" id="import-file" type="file" accept=".csv">
+
+                        <div class="quiz-import-empty">
+                            <p class="quiz-cover-text">Завантажте файл Excel</p>
+                            <p class="quiz-cover-hint">Тільки файли формату .csv</p>
+                        </div>
+
+                        <p class="quiz-import-name"></p>
+                    </label>
+
+                    <button class="button outline-btn quiz-import-remove" type="button">
+                        <img src="{% static 'quizzes/img/questions/trash.svg' %}" alt="">
+                    </button>
+                </div>
+
+                <p class="quiz-field-error quiz-import-error"></p>
+            </div>
         </div>
         </div>
 

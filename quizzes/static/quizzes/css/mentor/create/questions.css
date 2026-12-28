@@ -12,6 +12,7 @@ body{
     --qe-primary-text: rgba(250, 248, 255, 1);
     --qe-primary-hover: rgba(37, 42, 82, 1);
     --qe-error: rgba(220, 53, 69, 1);
+    --qe-image-border: rgba(179, 179, 197, 1);
 }
 
 .dark-body{
@@ -27,6 +28,7 @@ body{
     --qe-primary-bg: rgba(179, 179, 197, 1);
     --qe-primary-text: rgba(13, 19, 63, 1);
     --qe-primary-hover: rgba(255, 255, 255, 1);
+    --qe-image-border: rgba(84, 88, 121, 1);
 }
 
 .qe{
@@ -274,6 +276,11 @@ body{
     cursor: pointer;
 }
 
+.qe .qe-answer-remove:disabled{
+    opacity: 0.4;
+    cursor: default;
+}
+
 .qe-answer-remove img{
     width: 16px;
     height: 16px;
@@ -289,6 +296,125 @@ body{
     font-weight: 500;
     line-height: 20px;
     cursor: pointer;
+}
+
+.qe-side{
+    width: 36.88vw;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.74vh;
+}
+
+.qe-image-box{
+    position: relative;
+    display: flex;
+}
+
+.qe-image-zone{
+    position: relative;
+    width: 100%;
+    height: 21.74vh;
+    padding: 2.17vh 1.67vw;
+    border: 1px dashed var(--qe-image-border);
+    border-radius: 8px;
+    background-color: var(--qe-preview-bg);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.qe-image-zone.drag-over{
+    border-color: var(--quiz-text);
+}
+
+.qe .qe-image-input{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.qe-image-empty{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.87vh;
+    pointer-events: none;
+}
+
+.qe-image-icon{
+    width: 2.5vw;
+    height: auto;
+}
+
+.qe-image-text{
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 17px;
+    text-align: center;
+    color: var(--quiz-text);
+}
+
+.qe-image-hint{
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 15px;
+    text-align: center;
+    color: var(--quiz-text-meta);
+}
+
+.qe-image-preview{
+    display: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.qe-image-zone.has-image .qe-image-preview{
+    display: block;
+}
+
+.qe-image-zone.has-image .qe-image-empty{
+    display: none;
+}
+
+.qe .qe-image-remove{
+    display: none;
+    position: absolute;
+    top: 0.87vh;
+    right: 0.56vw;
+    z-index: 1;
+    width: 2.5vw;
+    height: 4.35vh;
+    min-width: 0;
+    padding: 0;
+    border-radius: 6px;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--qe-input-bg);
+    cursor: pointer;
+}
+
+.qe-image-zone.has-image + .qe-image-remove{
+    display: flex;
+}
+
+.qe-image-remove img{
+    width: 16px;
+    height: 16px;
 }
 
 .qe-preview{
@@ -388,6 +514,11 @@ body{
     cursor: pointer;
 }
 
+.qe .qe-action-btn:disabled{
+    opacity: 0.4;
+    cursor: default;
+}
+
 .qe .qe-action-btn img{
     width: 16px;
     height: 16px;
@@ -403,8 +534,79 @@ body{
     background-color: var(--qe-primary-hover);
 }
 
+.qe-time-custom{
+    display: none;
+}
+
+.qe .qe-time-input{
+    padding-left: 1.11vw;
+    padding-right: 2.5vw;
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+.qe .qe-time-input::-webkit-outer-spin-button,
+.qe .qe-time-input::-webkit-inner-spin-button{
+    margin: 0;
+    -webkit-appearance: none;
+}
+
+.qe-time-back{
+    position: absolute;
+    top: 50%;
+    right: 0.56vw;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 4px;
+    background: none;
+    transform: translateY(-50%);
+    cursor: pointer;
+}
+
+.qe-time-back img{
+    width: 16px;
+    height: 16px;
+}
+
+.dark-body .qe-time-back img{
+    filter: brightness(0) invert(1);
+}
+
+.qe-create-btn{
+    height: 4.35vh;
+    padding: 0.87vh 1.11vw;
+    gap: 0.56vw;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--qe-primary-bg);
+    color: var(--qe-primary-text);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+}
+
+.qe-create-btn:hover{
+    background-color: var(--qe-primary-hover);
+}
+
+.qe-create-btn img{
+    width: 16px;
+    height: 16px;
+    filter: brightness(0) invert(1);
+}
+
+.dark-body .qe-create-btn img{
+    filter: none;
+}
+
 .dark-body .qe-select-icon,
 .dark-body .qe-action-btn img,
-.dark-body .qe-answer-remove img{
+.dark-body .qe-answer-remove img,
+.dark-body .qe-image-remove img{
     filter: brightness(0) invert(1);
 }

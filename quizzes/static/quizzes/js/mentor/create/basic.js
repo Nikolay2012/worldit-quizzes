@@ -2,6 +2,12 @@ const coverZone = document.querySelector(".quiz-cover-zone")
 const coverInput = document.querySelector(".quiz-cover-input")
 const coverPreview = document.querySelector(".quiz-cover-preview")
 
+const importZone = document.querySelector(".quiz-import-zone")
+const importInput = document.querySelector("#import-file")
+const importName = document.querySelector(".quiz-import-name")
+const importRemoveButton = document.querySelector(".quiz-import-remove")
+const importError = document.querySelector(".quiz-import-error")
+
 const titleInput = document.querySelector("#id_title")
 const descriptionInput = document.querySelector("#id_description")
 const courseSelect = document.querySelector("#id_course")
@@ -110,6 +116,52 @@ coverZone.addEventListener("dragleave", () => {
 
 coverZone.addEventListener("drop", () => {
     coverZone.classList.remove("drag-over")
+})
+
+
+function showImportFile() {
+    const file = importInput.files[0]
+
+    importError.textContent = ""
+
+    if (!file) {
+        return
+    }
+
+    if (!file.name.toLowerCase().endsWith(".csv")) {
+        importInput.value = ""
+        importName.textContent = ""
+        importZone.classList.remove("has-file")
+        importError.textContent = "Можна завантажити лише файл формату .csv"
+        return
+    }
+
+    importName.textContent = file.name
+    importZone.classList.add("has-file")
+}
+
+
+function removeImportFile() {
+    importInput.value = ""
+    importName.textContent = ""
+    importZone.classList.remove("has-file")
+    importError.textContent = ""
+}
+
+
+importInput.addEventListener("change", showImportFile)
+importRemoveButton.addEventListener("click", removeImportFile)
+
+importZone.addEventListener("dragenter", () => {
+    importZone.classList.add("drag-over")
+})
+
+importZone.addEventListener("dragleave", () => {
+    importZone.classList.remove("drag-over")
+})
+
+importZone.addEventListener("drop", () => {
+    importZone.classList.remove("drag-over")
 })
 
 
