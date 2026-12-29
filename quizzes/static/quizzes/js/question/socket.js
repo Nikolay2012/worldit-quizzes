@@ -268,6 +268,17 @@ function renderQuestion(data) {
     document.querySelector(".info-title").textContent = `Запитання ${data.number} / ${data.total}`
     document.querySelector(".main-info-text").textContent = data.text
 
+    const questionHead = document.querySelector(".question-head")
+    const questionPicture = document.querySelector(".question-image")
+
+    if (data.image) {
+        questionPicture.src = data.image
+    } else {
+        questionPicture.removeAttribute("src")
+    }
+
+    questionHead.classList.toggle("has-image", Boolean(data.image))
+
     const answersBlock = document.querySelector(".answers")
     answersBlock.innerHTML = ""
     answersBlock.classList.remove("locked")

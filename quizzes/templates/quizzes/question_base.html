@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="{% static 'quizzes/css/question/question.css' %}">
     <link rel="stylesheet" href="{% static 'quizzes/css/question/answered.css' %}">
     <link rel="stylesheet" href="{% static 'quizzes/css/question/panel.css' %}">
+    <link rel="stylesheet" href="{% static 'quizzes/css/question/image.css' %}">
 {% endblock %}
 
 {% block main %}
@@ -32,9 +33,15 @@
             {% block question_progress %}{% endblock %}
 
             {% if question %}
-                <div class="info-text">
-                    <h2 class="main-info-text">{{ question.text }}</h2>
-                    <p class="info-meta">{% block question_hint %}{{ question.get_type_display }}{% endblock %}</p>
+                <div class="question-head {% if question.image %}has-image{% endif %}">
+                    <div class="info-text">
+                        <h2 class="main-info-text">{{ question.text }}</h2>
+                        <p class="info-meta">{% block question_hint %}{{ question.get_type_display }}{% endblock %}</p>
+                    </div>
+
+                    <div class="question-image-box">
+                        <img class="question-image" src="{% if question.image %}{{ question.image.url }}{% endif %}" alt="">
+                    </div>
                 </div>
 
                 <div class="answers {% if my_answer %}locked{% endif %} {% if question.is_text %}hidden{% endif %} {% if question.is_many %}many{% endif %}">
@@ -69,10 +76,19 @@
             {% block panel %}{% endblock %}
         </section>
     </div>
+
+    <div class="image-viewer">
+        <button class="image-viewer-close" type="button">
+            <img src="{% static 'quizzes/img/lobby/close.svg' %}" alt="">
+        </button>
+
+        <img class="image-viewer-picture" src="" alt="">
+    </div>
 {% endblock %}
 
 {% block scripts %}
     {{ block.super }}
     <script src="{% static 'quizzes/js/question/socket.js' %}"></script>
     <script src="{% static 'quizzes/js/question/timer.js' %}"></script>
+    <script src="{% static 'quizzes/js/question/imageViewer.js' %}"></script>
 {% endblock %}

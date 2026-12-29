@@ -59,7 +59,7 @@
         {% if quiz.status == "draft" %}
             <a class="button fill-btn quiz-item-open primary" href="{% url 'mentor_quiz_edit' quiz.id %}">Продовжити створення</a>
         {% else %}
-            <a class="button outline-btn quiz-item-open" href="{% url 'mentor_quiz_edit' quiz.id %}">Відкрити</a>
+            <a class="button outline-btn quiz-item-open" href="{% url 'mentor_start' quiz.id %}">Відкрити</a>
         {% endif %}
 
         <div class="quiz-item-menu">
